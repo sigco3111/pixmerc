@@ -5,6 +5,6 @@
   "main": "src/pixmerc.js",
   "module": "dist/pixmerc.mjs",
   "exports": { ".": { "import": "./dist/pixmerc.mjs", "require": "./src/pixmerc.js" } },
-  "scripts": { "build": "node scripts/build.js", "export": "node scripts/export.js", "test": "node scripts/test.js && node scripts/test-world.js" },
+  "scripts": { "build": "node scripts/build.js", "export": "node scripts/export.js", "test": "node scripts/test.js && node scripts/test-world.js && node scripts/test-tools.js" },
   "license": "MIT"
 }
