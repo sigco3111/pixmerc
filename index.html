@@ -38,7 +38,7 @@ small{color:var(--dim)}
   <div class="row"><div><label>종족</label><select id="race"></select></div><div><label>피부</label><select id="skin"></select></div></div>
   <div class="row"><div><label>머리 모양</label><select id="hairStyle"></select></div><div><label>머리 색</label><select id="hair"></select></div></div>
   <label>머리 장비</label><select id="headgear"></select>
-  <label>무기 (검사: 검/도끼/창, 사제: 지팡이/철퇴)</label><select id="weapon"><option value="">자동(시드)</option><option value="sword">검</option><option value="axe">도끼</option><option value="spear">창</option><option value="staff">지팡이</option><option value="mace">철퇴</option></select>
+  <label>무기 (직업별로 선택지가 바뀜)</label><select id="weapon"><option value="">자동(시드)</option></select>
   <div class="chk"><label><input type="checkbox" id="beard"> 수염</label><label><input type="checkbox" id="scar"> 흉터</label><label><input type="checkbox" id="cape"> 망토</label><label><input type="checkbox" id="pal" checked> 64색 제한</label></div>
   <small>"자동"은 시드가 정함. 바꾸면 해당 항목만 고정돼요.</small>
   <h2>다운로드</h2>
@@ -61,13 +61,15 @@ small{color:var(--dim)}
 <script src="src/pixmerc.js"></script>
 <script>
 const P = PixMerc, O = P.OPTIONS;
-const KO = {warrior:'검사',archer:'궁수',mage:'마법사',cleric:'사제',rogue:'도적',human:'인간',elf:'엘프',orc:'오크',beast:'수인(고양이 귀)',horned:'뿔족',orc:'오크',
+const KO = {knight:'기사',monk:'무투가',alchemist:'연금술사',bard:'음유시인',summoner:'소환사',samurai:'무사',necro:'네크로맨서',gunner:'총잡이',goggles:'고글',bardhat:'깃털 모자',kabuto:'투구(카부토)',gunhat:'카우보이 모자',sword:'검',axe:'도끼',spear:'창',staff:'지팡이',mace:'철퇴',fist:'맨주먹',claw:'발톱 장갑',flask:'플라스크',bomb:'폭탄',lute:'류트',flute:'플루트',tome:'마도서',katana:'카타나',naginata:'나기나타',scythe:'낫',pistol:'권총(쌍권총)',rifle:'소총',atk_bash:'공격: 방패 강타',atk_punch:'공격: 연타',atk_throw:'공격: 투척',atk_strum:'공격: 연주',atk_summon:'공격: 소환',atk_iai:'공격: 발도',atk_dark:'공격: 암흑',atk_gun:'공격: 사격',warrior:'검사',archer:'궁수',mage:'마법사',cleric:'사제',rogue:'도적',human:'인간',elf:'엘프',orc:'오크',beast:'수인(고양이 귀)',horned:'뿔족',orc:'오크',
  fair:'밝은 피부',tan:'황갈색',brown:'갈색',dark:'어두운 갈색',pale:'창백한 피부',black:'검정',blond:'금발',red:'빨강',white:'흰색',blue:'파랑',green:'초록',pink:'분홍',
  short:'짧은 머리',long:'긴 머리',spiky:'뾰족 머리',bun:'쪽머리',ponytail:'포니테일',mohawk:'모히칸',bald:'민머리',helm:'투구',wizard:'마법사 모자',hood:'후드',headband:'머리띠',circlet:'서클릿',
  idle:'대기',walk:'걷기',run:'달리기',attack:'공격(직업 기본)',atk_slash:'공격: 베기',atk_thrust:'공격: 찌르기',atk_smash:'공격: 내려치기',atk_shoot:'공격: 활 쏘기',atk_cast:'공격: 시전',atk_combo:'공격: 연타',skill:'스킬(직업별)',guard:'방어',dodge:'회피',hit:'피격',down:'쓰러짐',rest:'휴식',victory:'승리',jump:'점프',talk:'대화',sad:'슬픔',alert:'경계',ready:'전투 대기',chant:'영창',item:'아이템 사용',escape:'도주',weak:'빈사',abnormal:'이상 상태',sleep:'수면',bow:'인사',calm:'평온',happy:'기쁨',angry:'분노',fear:'공포',sly:'교활',hungry:'허기',dominant:'지배'};
 const $ = (id) => document.getElementById(id);
 function fill(id, arr, auto = true) { const s = $(id); s.innerHTML = (auto ? '<option value="">자동(시드)</option>' : '') + arr.map((v) => `<option value="${v}">${KO[v] ?? v}</option>`).join(''); }
 fill('cls', O.classes); fill('race', O.races); fill('skin', O.skins); fill('hairStyle', O.hairStyles); fill('hair', O.hairColors);
+function weaponOpts() { const c = $('cls').value, list = c ? (O.weapons[c] || []) : []; $('weapon').innerHTML = '<option value="">' + (list.length ? '자동(시드)' : (c ? '없음(고정)' : '자동(시드)')) + '</option>' + list.map((v) => `<option value="${v}">${KO[v] ?? v}</option>`).join(''); }
+weaponOpts();
 $('headgear').innerHTML = '<option value="">자동(시드)</option><option value="none">없음</option>' + O.headgear.filter(Boolean).map((v) => `<option value="${v}">${KO[v]}</option>`).join('');
 let anim = location.hash === '#shot' ? 'victory' : 'idle', expr = 'calm', merc, tick = 0;
 const pending = { beard: null, scar: null, cape: null };
@@ -99,11 +101,12 @@ $('exprs').innerHTML = O.expressions.map((e) => `<button data-e="${e}">${KO[e]}<
 function marks() { document.querySelectorAll('#anims button').forEach((b) => b.classList.toggle('on', b.dataset.a === anim)); document.querySelectorAll('#exprs button').forEach((b) => b.classList.toggle('on', b.dataset.e === expr)); }
 $('anims').onclick = (e) => { if (e.target.dataset.a) { anim = e.target.dataset.a; tick = 0; marks(); } };
 $('exprs').onclick = (e) => { if (e.target.dataset.e) { expr = e.target.dataset.e; marks(); previews(); } };
+$('cls').addEventListener('change', weaponOpts);
 ['seed', 'cls', 'race', 'skin', 'hairStyle', 'hair', 'headgear', 'weapon', 'pal'].forEach((id) => $(id).addEventListener('change', () => { rebuild(id !== 'seed' && id !== 'cls' && id !== 'race'); previews(); renderRoster(); }));
 $('rand').onclick = () => { $('seed').value = Math.floor(Math.random() * 99999) + 1; ['race', 'skin', 'hairStyle', 'hair', 'headgear', 'weapon'].forEach((k) => ($(k).value = '')); pending.beard = pending.scar = pending.cape = null; rebuild(); previews(); };
 function renderRoster() {
   const box = $('roster'); box.innerHTML = '';
-  for (let i = 0; i < 12; i++) { const s = 11 + i * 12, cls = O.classes[i % 5], m = P.create(s, cls), cv = document.createElement('canvas'); paint(cv, q(P.drawSprite(m, {})), 2); cv.onclick = () => { $('seed').value = s; $('cls').value = cls; ['race', 'skin', 'hairStyle', 'hair', 'headgear', 'weapon'].forEach((k) => ($(k).value = '')); pending.beard = pending.scar = pending.cape = null; rebuild(); previews(); window.scrollTo(0, 0); }; box.appendChild(cv); }
+  for (let i = 0; i < 26; i++) { const s = 11 + i * 12, cls = O.classes[i % O.classes.length], m = P.create(s, cls), cv = document.createElement('canvas'); paint(cv, q(P.drawSprite(m, {})), 2); cv.onclick = () => { $('seed').value = s; $('cls').value = cls; weaponOpts(); ['race', 'skin', 'hairStyle', 'hair', 'headgear', 'weapon'].forEach((k) => ($(k).value = '')); pending.beard = pending.scar = pending.cape = null; rebuild(); previews(); window.scrollTo(0, 0); }; box.appendChild(cv); }
 }
 // ---------- export ----------
 const blobOf = (c, scale = 1) => new Promise((res) => { const cv = document.createElement('canvas'); paint(cv, c, scale); cv.toBlob(res, 'image/png'); });
