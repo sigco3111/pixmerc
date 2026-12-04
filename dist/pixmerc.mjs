@@ -332,8 +332,8 @@ const module = { exports: {} }; const root = {};
     if (m.cls === 'warrior' && m.weapon === 'axe') {
       wc.rect(cx + 7, wy - 5, 1, 14, WOOD); wc.fillMask((x, y) => x >= cx + 8 && x <= cx + 10 && y >= wy - 6 && y <= wy - 1 && !(x === cx + 10 && (y === wy - 6 || y === wy - 1)), METAL); wc.rect(cx + 8, wy - 6, 1, 6, light(METAL, 0.5));
       wc.fillMask(blob(cx - 8, hy + 17, 3.2, 4.2, 2.2), hex('#7a3a2f')); wc.rect(cx - 9, hy + 15, 2, 4, GOLD);
-    } else if (m.cls === 'warrior' && m.weapon === 'spear') {
-      wc.rect(cx + 7, wy - 9, 1, 20, WOOD); wc.rect(cx + 7, wy - 13, 1, 4, METAL); wc.pts([[cx + 6, wy - 10], [cx + 8, wy - 10], [cx + 7, wy - 14]], WHITE); wc.pts([[cx + 6, wy - 9], [cx + 8, wy - 9]], cl.trim);
+    } else if (m.cls === 'warrior' && m.weapon === 'hammer') {
+      wc.rect(cx + 7, wy - 4, 1, 15, WOOD); wc.rect(cx + 5, wy - 7, 5, 4, METAL); wc.rect(cx + 5, wy - 7, 5, 1, light(METAL, 0.5)); wc.pts([[cx + 5, wy - 6], [cx + 6, wy - 7]], WHITE); wc.rect(cx + 7, wy - 3, 1, 1, cl.trim); wc.rect(cx + 6, wy + 2, 3, 1, GOLD)
     } else if (m.cls === 'cleric' && m.weapon === 'mace') {
       wc.rect(cx + 7, hy + 7, 1, 18, WOOD); wc.fillMask(blob(cx + 7.5, hy + 5, 2.6, 2.6, 2), METAL); wc.pts([[cx + 5, hy + 5], [cx + 10, hy + 5], [cx + 7, hy + 2]], WHITE);
     } else if (m.cls === 'warrior') {
@@ -369,7 +369,7 @@ const module = { exports: {} }; const root = {};
       oc.rect(cx - 10, hy + 12, 2, 8, GOLD); oc.rect(cx - 12, hy + 14, 6, 2, GOLD);
     } else if (m.cls === 'monk') {
       wc.rectS(cx + 6, hy + 15, 3, 3, cl.trim); wc.set(cx + 8, hy + 16, light(cl.trim, 0.45)); oc.rectS(cx - 9, hy + 15, 3, 3, cl.trim); oc.set(cx - 9, hy + 16, light(cl.trim, 0.45));
-      if (w === 'claw') for (let i = 0; i < 3; i++) { wc.rect(cx + 9, hy + 14 + i * 2, 4, 1, METAL); wc.set(cx + 12, hy + 14 + i * 2, WHITE); oc.rect(cx - 13, hy + 14 + i * 2, 4, 1, METAL); oc.set(cx - 13, hy + 14 + i * 2, WHITE); }
+      if (w === 'knuckle') { wc.rect(cx + 9, hy + 14, 2, 4, GOLD); wc.set(cx + 10, hy + 14, WHITE); oc.rect(cx - 11, hy + 14, 2, 4, GOLD); oc.set(cx - 11, hy + 14, WHITE); } else if (w === 'claw') for (let i = 0; i < 3; i++) { wc.rect(cx + 9, hy + 14 + i * 2, 4, 1, METAL); wc.set(cx + 12, hy + 14 + i * 2, WHITE); oc.rect(cx - 13, hy + 14 + i * 2, 4, 1, METAL); oc.set(cx - 13, hy + 14 + i * 2, WHITE); }
     } else if (m.cls === 'alchemist') {
       if (w === 'bomb') { wc.fillMask(blob(cx + 8.5, hy + 16, 3, 3, 2), hex('#2c2c3a')); wc.set(cx + 7, hy + 15, hex('#6a6a84')); wc.pts([[cx + 9, hy + 12], [cx + 10, hy + 11]], hex('#c9a46a')); wc.set(cx + 11, hy + 10, GOLD); }
       else { wc.rect(cx + 8, hy + 12, 2, 3, hex('#cfe6f0')); wc.rect(cx + 8, hy + 11, 2, 1, WOOD); wc.fillMask(blob(cx + 9, hy + 17, 3.4, 3.2, 2), hex('#cfe6f0'), { flat: true }); wc.fillMask((x, y) => blob(cx + 9, hy + 17.6, 2.6, 2.4, 2)(x, y) && y >= hy + 16, cl.trim, { flat: true }); wc.set(cx + 7, hy + 16, WHITE); }
@@ -384,17 +384,16 @@ const module = { exports: {} }; const root = {};
       if (w === 'tome') { wc.rectS(cx + 6, hy + 13, 6, 6, cl.trim); wc.rect(cx + 7, hy + 14, 4, 4, hex('#f0e6c8')); wc.rect(cx + 9, hy + 14, 1, 4, hex('#c9bf9f')); wc.pts([[cx + 8, hy + 15], [cx + 10, hy + 16]], hex('#7fe3ff')); }
       else { wc.rect(cx + 7, hy + 4, 1, 21, WOOD); wc.fillMask((x, y) => { const d = Math.hypot(x + 0.5 - (cx + 7.5), y + 0.5 - (hy + 2.2)); return d <= 3.4 && d >= 1.9; }, GOLD, { flat: true }); wc.rect(cx + 7, hy + 1, 1, 2, hex('#7fe3ff')); }
     } else if (m.cls === 'samurai') {
-      if (w === 'naginata') { wc.rect(cx + 7, hy, 1, 26, WOOD); wc.rect(cx + 7, hy - 3, 2, 6, hex('#e9eef8')); wc.pts([[cx + 9, hy - 1], [cx + 9, hy]], hex('#8e98b0')); wc.rect(cx + 6, hy + 3, 3, 1, GOLD); }
+      if (w === 'kanabo') { wc.rect(cx + 7, hy + 7, 1, 17, WOOD); wc.rect(cx + 6, hy + 3, 3, 8, hex('#4a4a5c')); wc.rect(cx + 6, hy + 3, 1, 8, hex('#7a7a92')); wc.pts([[cx + 5, hy + 5], [cx + 9, hy + 5], [cx + 5, hy + 8], [cx + 9, hy + 8]], WHITE); wc.rect(cx + 6, hy + 11, 3, 1, GOLD); }
       else { wc.rect(cx + 7, wy - 7, 1, 15, hex('#eef2fb')); wc.rect(cx + 8, wy - 6, 1, 14, hex('#8e98b0')); wc.pts([[cx + 8, wy - 8]], WHITE); wc.rect(cx + 5, wy + 8, 5, 1, GOLD); wc.rect(cx + 7, wy + 9, 2, 4, hex('#2a2030')); wc.pts([[cx + 7, wy + 10], [cx + 8, wy + 12]], cl.trim); }
       oc.rect(cx - 10, hy + 16, 2, 9, hex('#2a2030')); oc.rect(cx - 10, hy + 16, 1, 9, hex('#4a3e5a')); oc.rect(cx - 10, hy + 15, 2, 1, GOLD); oc.rect(cx - 10, hy + 24, 2, 1, GOLD);
     } else if (m.cls === 'necro') {
-      if (w === 'scythe') { wc.rect(cx + 7, hy + 3, 1, 22, hex('#3a2a22')); wc.rect(cx, hy + 2, 8, 1, hex('#cfd6e6')); wc.rect(cx - 1, hy + 3, 5, 1, hex('#8e98b0')); wc.pts([[cx - 2, hy + 4], [cx - 2, hy + 5], [cx - 3, hy + 5]], hex('#cfd6e6')); }
+      if (w === 'sickle') { wc.rect(cx + 7, hy + 9, 1, 15, hex('#3a2a22')); wc.rect(cx + 4, hy + 7, 4, 1, hex('#cfd6e6')); wc.rect(cx + 3, hy + 8, 2, 1, hex('#8e98b0')); wc.pts([[cx + 3, hy + 9], [cx + 4, hy + 9]], hex('#cfd6e6')); wc.set(cx + 8, hy + 8, hex('#7a3a8a')); }
       else { wc.rect(cx + 7, hy + 5, 1, 20, hex('#3a2a22')); wc.rect(cx + 6, hy + 1, 3, 3, BONE); wc.pts([[cx + 6, hy + 2], [cx + 8, hy + 2]], hex('#1a1020')); wc.rect(cx + 6, hy + 4, 3, 1, shade(BONE, 0.3)); wc.pts([[cx + 7, hy], [cx + 6, hy - 1]], hex('#7dff9a')); }
     } else if (m.cls === 'gunner') {
-      if (w === 'rifle') { wc.rect(cx + 4, hy + 15, 3, 3, WOOD); wc.rect(cx + 6, hy + 14, 9, 2, STEEL); wc.rect(cx + 6, hy + 14, 9, 1, light(STEEL, 0.4)); wc.set(cx + 8, hy + 16, WOOD); }
+      if (w === 'blunderbuss') { wc.rect(cx + 4, hy + 15, 3, 3, WOOD); wc.rect(cx + 6, hy + 14, 6, 2, STEEL); wc.rect(cx + 6, hy + 14, 6, 1, light(STEEL, 0.4)); wc.rect(cx + 11, hy + 13, 2, 4, STEEL); wc.set(cx + 8, hy + 16, WOOD); }
       else {
         wc.rect(cx + 6, hy + 16, 2, 3, WOOD); wc.rect(cx + 6, hy + 14, 4, 3, STEEL); wc.rect(cx + 6, hy + 14, 4, 1, light(STEEL, 0.4)); wc.rect(cx + 10, hy + 14, 4, 1, hex('#aeb6c8')); wc.rect(cx + 10, hy + 15, 3, 1, STEEL);
-        oc.rect(cx - 9, hy + 16, 2, 3, WOOD); oc.rect(cx - 12, hy + 14, 4, 3, STEEL); oc.rect(cx - 12, hy + 14, 4, 1, light(STEEL, 0.4)); oc.rect(cx - 16, hy + 14, 4, 1, hex('#aeb6c8')); oc.rect(cx - 15, hy + 15, 3, 1, STEEL);
       }
     }
   }
@@ -481,7 +480,7 @@ const module = { exports: {} }; const root = {};
 
   // ---------- random merc ----------
   function rng(seed) { let s = (seed >>> 0) || 1; s = Math.imul(s ^ (s >>> 16), 0x45d9f3b); s = Math.imul(s ^ (s >>> 16), 0x45d9f3b); s = (s ^ (s >>> 16)) >>> 0 || 1; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-  const WEAPONS = { warrior: ['sword', 'axe', 'spear'], cleric: ['staff', 'mace'], knight: ['sword', 'sword', 'mace'], monk: ['fist', 'fist', 'claw'], alchemist: ['flask', 'flask', 'bomb'], bard: ['lute', 'lute', 'flute'], summoner: ['staff', 'staff', 'tome'], samurai: ['katana', 'katana', 'naginata'], necro: ['staff', 'staff', 'scythe'], gunner: ['pistol', 'pistol', 'rifle'] };
+  const WEAPONS = { warrior: ['sword', 'axe', 'hammer'], cleric: ['staff', 'mace'], knight: ['sword', 'sword', 'mace'], monk: ['fist', 'fist', 'knuckle'], alchemist: ['flask', 'flask', 'bomb'], bard: ['lute', 'lute', 'flute'], summoner: ['staff', 'staff', 'tome'], samurai: ['katana', 'katana', 'kanabo'], necro: ['staff', 'staff', 'sickle'], gunner: ['pistol', 'pistol', 'blunderbuss'] };
   function randomMerc(seed, cls, over) {
     over = over || {};
     const r = rng(seed), pick = (a) => a[Math.floor(r() * a.length)];
@@ -499,7 +498,7 @@ const module = { exports: {} }; const root = {};
     if (m.headgear === 'hood' || m.headgear === 'wizard') { if (m.hairStyle === 'mohawk' || m.hairStyle === 'spiky') m.hairStyle = 'short'; }
     if (m.headgear === 'helm') m.hairStyle = m.hairStyle === 'bald' ? 'bald' : 'short';
     if (m.headgear === 'wizard' && m.hairStyle === 'bun') m.hairStyle = 'long';
-    m.weapon = cls === 'warrior' ? pick(['sword', 'sword', 'axe', 'spear']) : cls === 'cleric' ? pick(['staff', 'mace']) : undefined;
+    m.weapon = cls === 'warrior' ? pick(['sword', 'sword', 'axe', 'hammer']) : cls === 'cleric' ? pick(['staff', 'mace']) : undefined;
     const NEWC = ['knight', 'monk', 'alchemist', 'bard', 'summoner', 'samurai', 'necro', 'gunner'];
     if (NEWC.includes(cls)) {
       m.weapon = pick(WEAPONS[cls]);
