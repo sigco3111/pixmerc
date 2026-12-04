@@ -84,3 +84,8 @@ console.log(W.asciiMap(map), W.validateMap(map).ok);
 6. 미니맵, 말풍선/대화창, 시드 난수 + 밸류 노이즈 (`PixTools.UI`, `PixTools.RNG`)
 
 폰트 글리프 데이터(`src/galmuri9-data.js`)는 MIT가 아니라 OFL 1.1을 따릅니다.
+
+
+## AI 에이전트용 스킬
+
+`skills/pixmerc/SKILL.md`에 다른 AI 에이전트가 이 저장소를 쓰는 방법(생성기, 도구 1~6, 시드, 내보내기, 라이선스, 한계)을 정리했어요. 실행 예제는 `skills/pixmerc/examples.js`.
