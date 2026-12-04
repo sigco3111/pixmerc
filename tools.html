@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pixmerc 게임 개발 도구 모음</title>
+<style>
+:root{--bg:#1e1a2b;--panel:#2a2338;--line:#463a63;--fg:#efe9ff;--dim:#9d92bb;--acc:#e8b948}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+header{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:17px;margin:0}header span{color:var(--dim);font-size:12px}
+main{display:grid;grid-template-columns:300px 1fr;gap:12px;padding:12px;max-width:1200px;margin:0 auto}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+label{display:block;color:var(--dim);font-size:12px;margin:8px 0 3px}
+select,input[type=number],input[type=text]{width:100%;background:#17131f;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.chk{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}.chk label{margin:0;color:var(--fg);display:flex;gap:5px;align-items:center}
+button{background:#3a2f55;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit;cursor:pointer}
+button:hover{background:#4a3d6c}button.pri{background:var(--acc);color:#241a2e;border-color:var(--acc);font-weight:700}
+button.on{outline:2px solid var(--acc)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+canvas{image-rendering:pixelated;background:#17131f;border:1px solid var(--line);border-radius:6px}
+.stage{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.stage figure{margin:0}figcaption{color:var(--dim);font-size:12px;margin-top:4px}
+h2{font-size:13px;margin:14px 0 6px;color:var(--acc)}
+#roster{display:flex;gap:6px;flex-wrap:wrap}#roster canvas{cursor:pointer;width:64px;height:64px}
+small{color:var(--dim)}
+section.tool{max-width:1200px;margin:12px auto;padding:0 12px}section.tool .panel{margin:0}
+.grid{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}.grid>div{min-width:240px}
+nav.toc{max-width:1200px;margin:8px auto 0;padding:0 12px;display:flex;gap:8px;flex-wrap:wrap}nav.toc a{color:var(--acc);font-size:13px}
+textarea{width:100%;background:#17131f;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px;font:inherit;min-height:70px}
+pre{white-space:pre-wrap;font:11px/1.1 monospace;background:#17131f;border:1px solid var(--line);border-radius:6px;padding:8px;margin:6px 0;overflow:auto;max-height:260px}
+</style>
+</head>
+<body>
+<header><h1>pixmerc 게임 개발 도구 모음</h1><span>전부 직접 작성한 코드 (MIT). <a href="./" style="color:#e8b948">용병 생성기</a> | <a href="world.html" style="color:#e8b948">타일/맵 생성기</a></span></header>
+<nav class="toc"><a href="#t1">1 맵 검증</a><a href="#t2">2 효과음/배경음</a><a href="#t3">3 도트 한글 폰트</a><a href="#t4">4 조명/파티클</a><a href="#t5">5 타격감</a><a href="#t6">6 미니맵/대화창/노이즈</a></nav>
+
+<section class="tool" id="t1"><div class="panel"><h2 style="margin-top:0">1. 맵 검증기 + ASCII 미리보기</h2>
+ <div class="grid"><div style="max-width:300px">
+  <div class="row"><div><label>시드</label><input type="number" id="v-seed" value="21"></div><div><label>종류</label><select id="v-kind"><option value="field">필드</option><option value="dungeon">던전</option></select></div></div>
+  <div class="btns"><button id="v-gen" class="pri">생성+검증</button><button id="v-break">일부러 길 막기</button><button id="v-fix">자동 수리</button><button id="v-zip">ZIP</button></div>
+  <pre id="v-out"></pre></div>
+  <div><pre id="v-ascii" style="max-height:420px"></pre></div></div></div></section>
+
+<section class="tool" id="t2"><div class="panel"><h2 style="margin-top:0">2. 효과음/배경음 신시사이저 (파형 합성 + 텍스트 패턴 시퀀서)</h2>
+ <div class="btns" id="s-sfx"></div><div class="btns" id="s-song"></div>
+ <label>직접 만드는 곡: 4줄 이하, 한 줄 = 한 트랙 (파형 | 음 패턴), 음 이름 C4, 쉼표 ., 늘임 -, 타악 x</label>
+ <textarea id="s-custom">pulse | E5 . G5 - A5 . G5 - E5 . D5 - C5 - - -
+tri | A2 - - - E3 - - - F2 - - - G2 - - -</textarea>
+ <div class="btns"><button id="s-bpm-play" class="pri">내 곡 재생</button><label style="display:inline">BPM <input type="number" id="s-bpm" value="120" style="width:80px"></label><button id="s-stop">정지</button><button id="s-zip">WAV 전체 ZIP</button></div><small id="s-msg"></small></div></section>
+
+<section class="tool" id="t3"><div class="panel"><h2 style="margin-top:0">3. 도트 한글 폰트 렌더러 (갈무리9, SIL OFL)</h2>
+ <textarea id="f-text">용병단에 오신 걸 환영합니다!
+HP 120/340  가나다라마바사 ABC abc 123</textarea>
+ <div class="row"><div><label>크기 (배)</label><select id="f-scale"><option>2</option><option selected>3</option><option>4</option></select></div><div><label>글자색</label><input type="text" id="f-color" value="#ffe08a"></div><div><label>외곽선</label><input type="text" id="f-outline" value="#2a1d3a"></div></div>
+ <div class="btns"><button id="f-png" class="pri">PNG 저장</button><button id="f-zip">ZIP (PNG + 라이선스)</button></div>
+ <div class="stage" style="margin-top:8px"><canvas id="f-cv"></canvas></div>
+ <small>폰트: Galmuri9 (c) 2019-2025 Lee Minseo, SIL Open Font License 1.1. 글리프 데이터는 MIT가 아니라 OFL을 따릅니다 (fonts/NOTICE.md, fonts/OFL.txt). <a href="https://github.com/quiple/galmuri" style="color:#e8b948">원본</a></small></div></section>
+
+<section class="tool" id="t4"><div class="panel"><h2 style="margin-top:0">4. 조명 + 파티클 프리셋</h2>
+ <div class="btns" id="l-btns"></div>
+ <div class="btns"><label style="display:inline"><input type="checkbox" id="l-dark" checked> 어두운 조명 모드 (횃불 + 마우스 빛)</label><button id="l-burst">터뜨리기</button><button id="l-zip">ZIP (프리셋별 스트립 PNG)</button></div>
+ <div class="stage" style="margin-top:8px"><canvas id="l-cv" width="256" height="160" style="width:768px;max-width:100%;cursor:crosshair"></canvas></div></div></section>
+
+<section class="tool" id="t5"><div class="panel"><h2 style="margin-top:0">5. 타격감: 히트스톱, 데미지 숫자, 화면 흔들림, 화면 전환</h2>
+ <div class="btns"><button id="g-hit" class="pri">일반 타격</button><button id="g-crit">치명타</button><button id="g-heal">회복</button><select id="g-tr" style="width:auto"><option>fade</option><option>wipe</option><option>circle</option><option>pixelate</option><option>blinds</option></select><button id="g-trg">전환 재생</button><button id="g-zip">ZIP (전환 프레임 PNG)</button></div>
+ <div class="stage" style="margin-top:8px"><canvas id="g-cv" width="256" height="144" style="width:768px;max-width:100%"></canvas></div></div></section>
+
+<section class="tool" id="t6"><div class="panel"><h2 style="margin-top:0">6. 미니맵, 말풍선/대화창, 시드 난수 + 밸류 노이즈</h2>
+ <div class="grid"><div><label>미니맵 (시드 맵)</label><canvas id="m-mini"></canvas></div><div><label>말풍선</label><canvas id="m-bub"></canvas><br><canvas id="m-box" style="margin-top:8px"></canvas><div class="btns"><button id="m-next" class="pri">다음 대사</button></div></div><div><label>밸류 노이즈 (시드 <input type="number" id="m-seed" value="7" style="width:70px;display:inline">)</label><canvas id="m-noise"></canvas></div></div>
+ <div class="btns"><button id="m-zip">ZIP (PNG들 + 난수 샘플 JSON)</button></div></div></section>
+
+<script src="src/pixmerc.js"></script><script src="src/pixmerc-world.js"></script><script src="src/pixmerc-tools.js"></script><script src="src/galmuri9-data.js"></script><script src="src/pixmerc-zip.js"></script>
+<script>
+const P = PixMerc, W = PixWorld, T = PixTools, Z = PixZip, $ = (i) => document.getElementById(i), C = P.Canvas;
+const paint = (cv, c, s = 1) => { cv.width = c.w * s; cv.height = c.h * s; cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); P.blitTo(cv.getContext('2d'), c, 0, 0, s); };
+const png = (c, s = 1) => { const cv = document.createElement('canvas'); paint(cv, c, s); return Z.canvasBlob(cv); };
+const u8 = async (b) => new Uint8Array(await b.arrayBuffer()), txt = (t) => Z.textU8(t), hexn = (s) => parseInt(String(s).replace('#', ''), 16) || 0;
+const saveZip = (F, name) => Z.download(Z.zipStore(F), name);
+const PNGF = async (name, c, s = 1) => ({ name, data: await u8(await png(c, s)) });
+
+// ---- 1 validator ----
+let vm;
+function vGen() { vm = W.generateValid($('v-kind').value, 40, 30, +$('v-seed').value || 1, { theme: $('v-kind').value === 'dungeon' ? 'cave' : 'meadow' }); vShow('생성 완료'); }
+function vShow(t) { const v = W.validateMap(vm); $('v-out').textContent = t + '\n결과: ' + (v.ok ? '통과' : '실패') + '\n걸을 수 있는 칸 ' + v.walkable + ', 닿는 칸 ' + v.reachable + '\n닿지 못하는 목표 ' + v.unreachable.length + '개\n' + (v.issues.length ? v.issues.join('\n') : '문제 없음') + '\n시도 ' + vm.meta.attempts + '회' + (vm.meta.repaired ? ', 수리됨' : ''); $('v-ascii').textContent = W.asciiMap(vm, { reach: true }); }
+$('v-gen').onclick = vGen; $('v-kind').onchange = vGen; $('v-seed').onchange = vGen;
+$('v-break').onclick = () => { const d = W.bfs(vm, vm.spawn.x, vm.spawn.y); let n = 0; for (let i = 0; i < d.length; i++) if (d[i] === 4) { vm.ground[i] = vm.kind === 'dungeon' ? 'wall' : 'water'; vm.solid[i] = 1; n++; } vShow('시작점 주변 길 ' + n + '칸을 막았습니다 (검증이 잡아내는지 확인, 수리 버튼으로 복구)'); };
+$('v-fix').onclick = () => { W.repairMap(vm); vShow('자동 수리 실행'); };
+$('v-zip').onclick = () => saveZip([{ name: 'map.json', data: txt(JSON.stringify(W.toJSON(vm))) }, { name: 'map_ascii.txt', data: txt(W.asciiMap(vm, { reach: true })) }, { name: 'report.txt', data: txt($('v-out').textContent) }], 'validator_' + $('v-seed').value + '.zip');
+
+// ---- 2 audio ----
+let actx, cur;
+const stopA = () => { try { cur && cur.src.stop(); } catch (e) {} };
+const ensure = () => (actx = actx || new (window.AudioContext || window.webkitAudioContext)());
+for (const k of Object.keys(T.Audio.SFX)) { const b = document.createElement('button'); b.textContent = k; b.onclick = () => { stopA(); cur = T.Audio.play(T.Audio.sfx(k, Math.floor(Math.random() * 999)), ensure()); }; $('s-sfx').appendChild(b); }
+for (const k of Object.keys(T.Audio.SONGS)) { const b = document.createElement('button'); b.textContent = 'BGM ' + k; b.className = 'pri'; b.onclick = () => { stopA(); cur = T.Audio.play(T.Audio.renderSong(Object.assign({}, T.Audio.SONGS[k], { loops: 2 })), ensure(), true); }; $('s-song').appendChild(b); }
+$('s-stop').onclick = stopA;
+function customSong() { const tracks = $('s-custom').value.split('\n').filter(Boolean).slice(0, 4).map((l) => { const [w, p] = l.split('|'); const idx = l.indexOf('|'); return { w: l.slice(0, idx).trim(), pattern: l.slice(idx + 1).trim(), vol: 0.2 }; }); return { bpm: +$('s-bpm').value || 120, tracks, loops: 2 }; }
+$('s-bpm-play').onclick = () => { stopA(); try { cur = T.Audio.play(T.Audio.renderSong(customSong()), ensure(), true); $('s-msg').textContent = ''; } catch (e) { $('s-msg').textContent = '패턴 오류: ' + e.message; } };
+$('s-zip').onclick = () => { const F = []; for (const k of Object.keys(T.Audio.SFX)) F.push({ name: 'sfx/' + k + '.wav', data: T.Audio.toWav(T.Audio.sfx(k, 1)) }); for (const k of Object.keys(T.Audio.SONGS)) F.push({ name: 'bgm/' + k + '.wav', data: T.Audio.toWav(T.Audio.renderSong(Object.assign({}, T.Audio.SONGS[k], { loops: 2 }))) }); F.push({ name: 'bgm/custom.wav', data: T.Audio.toWav(T.Audio.renderSong(customSong())) }); saveZip(F, 'pixmerc_audio.zip'); $('s-msg').textContent = F.length + '개 WAV 저장'; };
+
+// ---- 3 font ----
+function fText() { const c = T.Text.textCanvas($('f-text').value, hexn($('f-color').value), { outline: $('f-outline').value ? hexn($('f-outline').value) : undefined }); return c; }
+function fDraw() { paint($('f-cv'), fText(), +$('f-scale').value); }
+['f-text', 'f-scale', 'f-color', 'f-outline'].forEach((i) => $(i).addEventListener('input', fDraw));
+$('f-png').onclick = async () => Z.download(await png(fText(), +$('f-scale').value), 'pixel_text.png');
+$('f-zip').onclick = async () => { const F = [await PNGF('text.png', fText(), 1), await PNGF('text@3x.png', fText(), 3)]; for (const f of ['fonts/OFL.txt', 'fonts/NOTICE.md']) F.push({ name: f.replace('fonts/', 'font-license/'), data: txt(await (await fetch(f)).text()) }); saveZip(F, 'pixel_text.zip'); };
+
+// ---- 4 light/particles ----
+const preset = { cur: 'fire' }; let ems = [], mouse = null, lastT = performance.now(), tAcc = 0;
+function setPreset(k) { preset.cur = k; ems = []; const spots = { snow: [128, 80], rain: [128, 80] }; const [x, y] = spots[k] || [128, 120]; ems.push(new T.Light.Emitter(k, x, y, 5)); if (T.Light.PARTICLES[k].area) ems[0].areaW = 130; document.querySelectorAll('#l-btns button').forEach((b) => b.classList.toggle('on', b.dataset.k === k)); }
+for (const k of Object.keys(T.Light.PARTICLES)) { const b = document.createElement('button'); b.textContent = k; b.dataset.k = k; b.onclick = () => setPreset(k); $('l-btns').appendChild(b); }
+const lcv = $('l-cv'); lcv.addEventListener('pointermove', (e) => { const r = lcv.getBoundingClientRect(); mouse = { x: (e.clientX - r.left) / r.width * 256, y: (e.clientY - r.top) / r.height * 160 }; }); lcv.addEventListener('pointerleave', () => (mouse = null));
+$('l-burst').onclick = () => ems.forEach((e) => e.burst(e.p.burst || 30));
+const grass = (() => { const c = new C(256, 160); for (let y = 0; y < 160; y += 16) for (let x = 0; x < 256; x += 16) { const t = W.drawTile(y > 112 ? 'floor' : 'grass', y > 112 ? 'cave' : 'meadow', ((x + y) >> 4) & 3, 0, 0); for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) c.set(x + i, y + j, t.get(i, j)); } return c; })();
+function scene(t, dark) { const c = new C(256, 160); c.px.set(grass.px); const torch = W.drawProp('torch', 'meadow', 0, Math.floor(t * 4) & 1); for (const x of [40, 216]) for (let j = 0; j < torch.h; j++) for (let i = 0; i < torch.w; i++) { const v = torch.get(i, j); if (v !== -1) c.set(x + i - 8, 100 + j, v); }
+  const m = P.create(9, 'knight'), sp = P.renderSprite(m, 'idle', Math.floor(t * 3) % P.animFrames(m, 'idle')); for (let j = 0; j < 32; j++) for (let i = 0; i < 32; i++) { const v = sp.get(i, j); if (v !== -1) c.set(112 + i, 98 + j, v); }
+  if (dark) T.Light.applyLighting(c, [{ x: 40, y: 108, r: 52, flicker: 0.12, i: 1 }, { x: 216, y: 108, r: 52, flicker: 0.12, i: 1 }].concat(mouse ? [{ x: mouse.x, y: mouse.y, r: 40, i: 1 }] : []), { ambient: 0.18, time: t }); return c; }
+function lLoop(now) { const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; tAcc += dt; const c = scene(tAcc, $('l-dark').checked); ems.forEach((e) => { e.update(dt); e.draw(c); }); if (!ems[0] || (ems[0].p.burst && ems[0].list.length === 0 && Math.floor(tAcc * 2) % 5 === 0)) ems.forEach((e) => e.burst(e.p.burst || 0)); paint(lcv, c, 1); requestAnimationFrame(lLoop); }
+$('l-zip').onclick = async () => { const F = []; for (const k of Object.keys(T.Light.PARTICLES)) { const e = new T.Light.Emitter(k, 32, 48, 3), fr = 8, strip = new C(64 * fr, 64); for (let f = 0; f < fr; f++) { for (let s = 0; s < 3; s++) e.update(1 / 30); const one = new C(64, 64); e.draw(one); for (let j = 0; j < 64; j++) for (let i = 0; i < 64; i++) { const v = one.get(i, j); if (v !== -1) strip.set(f * 64 + i, j, v); } } F.push(await PNGF('particles/' + k + '.png', strip, 2)); } F.push(await PNGF('lit_scene.png', scene(1.3, true), 2)); F.push({ name: 'presets.json', data: txt(JSON.stringify(T.Light.PARTICLES)) }); saveZip(F, 'pixmerc_light_particles.zip'); };
+
+// ---- 5 game feel ----
+const hs = new T.Feel.HitStop(), sh = new T.Feel.Shake(3), ft = new T.Feel.FloatText(); let gt = 0, trT = -1, enemyFlash = 0, hp = 1, gl = performance.now();
+const gm = P.create(21, 'warrior'), ge = P.create(8, 'necro'); let atkT = -1;
+function gScene(c) { c.rect(0, 0, 256, 144, 0x2a2540); for (let x = 0; x < 256; x += 16) for (let y = 96; y < 144; y += 16) { const t = W.drawTile('floor', 'cave', (x + y) >> 4 & 3, 0, 0); for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) c.set(x + i, y + j, t.get(i, j)); }
+  const a = atkT >= 0 ? 'atk_slash' : 'idle', f = a === 'idle' ? Math.floor(gt * 3) % P.animFrames(gm, 'idle') : Math.min(P.animFrames(gm, a) - 1, Math.floor(atkT * 10)); const s1 = P.renderSprite(gm, a, f), s2 = P.renderSprite(ge, enemyFlash > 0 ? 'hit' : 'idle', Math.floor(gt * 3) % 2);
+  for (let j = 0; j < 32; j++) for (let i = 0; i < 32; i++) { let v = s1.get(i, j); if (v !== -1) c.set(70 + i + (atkT >= 0 && atkT < 0.2 ? 6 : 0), 80 + j, v); v = s2.get(i, j); if (v !== -1) c.set(150 + i + (enemyFlash > 0 ? 3 : 0), 80 + j, enemyFlash > 0 && Math.floor(enemyFlash * 30) % 2 ? 0xffffff : v); } }
+function gDo(kind) { atkT = 0; setTimeout(() => { hs.trigger(kind === 'crit' ? 0.14 : 0.07); sh.trigger(kind === 'crit' ? 5 : 2, 0.3); enemyFlash = 0.25; const n = kind === 'crit' ? 300 + Math.floor(Math.random() * 200) : 40 + Math.floor(Math.random() * 60); ft.add(n + (kind === 'crit' ? '!' : ''), 172, 74, { crit: kind === 'crit' }); }, 120); }
+$('g-hit').onclick = () => gDo('hit'); $('g-crit').onclick = () => gDo('crit'); $('g-heal').onclick = () => ft.add('+85', 96, 74, { heal: true }); $('g-trg').onclick = () => (trT = 0);
+function gLoop(now) { const raw = Math.min(0.05, (now - gl) / 1000); gl = now; const dt = hs.step(raw); gt += dt; if (atkT >= 0) { atkT += dt; if (atkT > 0.6) atkT = -1; } enemyFlash = Math.max(0, enemyFlash - dt); ft.update(dt); const [ox, oy] = sh.update(raw);
+  const c = new C(256, 144); gScene(c); ft.draw(c); const out = new C(256, 144); for (let y = 0; y < 144; y++) for (let x = 0; x < 256; x++) { const sx = x - ox, sy = y - oy; if (sx >= 0 && sy >= 0 && sx < 256 && sy < 144) out.px[y * 256 + x] = c.px[sy * 256 + sx]; }
+  if (trT >= 0) { trT += raw; const u = trT < 0.8 ? trT / 0.8 : 1 - (trT - 0.8) / 0.8; if (trT > 1.6) trT = -1; else T.Feel.transition(out, $('g-tr').value, Math.max(0, u)); } paint($('g-cv'), out, 1); requestAnimationFrame(gLoop); }
+$('g-zip').onclick = async () => { const F = []; for (const k of ['fade', 'wipe', 'circle', 'pixelate', 'blinds']) { const strip = new C(64 * 6, 36); for (let f = 0; f < 6; f++) { const c = new C(256, 144); gScene(c); T.Feel.transition(c, k, f / 5); for (let j = 0; j < 36; j++) for (let i = 0; i < 64; i++) strip.set(f * 64 + i, j, c.get(i * 4, j * 4)); } F.push(await PNGF('transitions/' + k + '.png', strip, 2)); } const fc = new C(160, 60); const f2 = new T.Feel.FloatText(); f2.add('128', 30, 40); f2.add('412!', 80, 40, { crit: true }); f2.add('+85', 130, 40, { heal: true }); f2.update(0.15); f2.draw(fc); F.push(await PNGF('floating_text.png', fc, 3)); saveZip(F, 'pixmerc_gamefeel.zip'); };
+
+// ---- 6 ui/noise ----
+const dlg = new T.UI.Dialogue([{ name: '길드장', text: '어서 와, 용병. 이번 의뢰는 북쪽 동굴이야.' }, { name: '길드장', text: '횃불을 챙기고, 보물상자는 건드리지 마!' }, '...알겠어요.'], 20);
+let mmap; function mDraw() { mmap = W.generateValid('field', 40, 30, 12, { theme: 'meadow' }); paint($('m-mini'), T.UI.minimap(mmap, { scale: 3, player: mmap.spawn, time: 0 }), 2); paint($('m-bub'), T.UI.bubble('안녕! 오늘도 모험이야?', { style: 'bubble', maxW: 96 }), 3); nz(); }
+function nz() { paint($('m-noise'), T.RNG.noiseCanvas(64, 64, +$('m-seed').value || 1, 9), 3); } $('m-seed').onchange = nz;
+$('m-next').onclick = () => { if (!dlg.advance()) { dlg.i = 0; dlg.t = 0; } };
+let dl = performance.now(), mt = 0; function mLoop(now) { const dt = (now - dl) / 1000; dl = now; mt += dt; dlg.update(dt); paint($('m-box'), dlg.draw({ maxW: 150 }), 3); if (mmap && Math.floor(mt * 4) !== Math.floor((mt - dt) * 4)) paint($('m-mini'), T.UI.minimap(mmap, { scale: 3, player: mmap.spawn, time: mt }), 2); requestAnimationFrame(mLoop); }
+$('m-zip').onclick = async () => { const r = T.RNG.rng(+$('m-seed').value || 1), sample = Array.from({ length: 20 }, () => +r().toFixed(6)); saveZip([await PNGF('minimap.png', T.UI.minimap(mmap, { scale: 3, player: mmap.spawn }), 2), await PNGF('bubble.png', T.UI.bubble('안녕! 오늘도 모험이야?', { style: 'bubble', maxW: 96 }), 3), await PNGF('dialogue_box.png', T.UI.bubble('어서 와, 용병. 이번 의뢰는 북쪽 동굴이야.', { maxW: 150 }), 3), await PNGF('value_noise.png', T.RNG.noiseCanvas(64, 64, +$('m-seed').value || 1, 9), 4), { name: 'rng_sample.json', data: txt(JSON.stringify({ seed: +$('m-seed').value || 1, first20: sample })) }], 'pixmerc_ui.zip'); };
+
+(async () => { await T.Text.loadFont(window.GALMURI9_B64); fDraw(); vGen(); setPreset('fire'); mDraw(); requestAnimationFrame(lLoop); requestAnimationFrame(gLoop); requestAnimationFrame(mLoop); window.__ready = true; })().catch((e) => { document.body.insertAdjacentHTML('afterbegin', '<pre style="color:#f88">오류: ' + e.message + '</pre>'); });
+</script>
+</body>
+</html>
