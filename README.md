@@ -1,0 +1,61 @@
+# pixmerc
+
+부위 조립 방식의 도트 용병 생성기. 의존성 없는 JS 한 파일이고, 브라우저와 Node 둘 다 쓸 수 있어요.
+
+- 32x32 전신 스프라이트 (직업 5종: 검사, 궁수, 마법사, 사제, 도적)
+- 24x24 초상 + 표정 7종 (평온, 기쁨, 분노, 공포, 교활, 허기, 지배)
+- 애니메이션: 대기 2, 걷기 4, 공격 3, 피격 1 프레임
+- 종족(인간, 엘프, 오크, 수인, 뿔족), 피부, 머리 모양/색, 수염, 흉터, 망토, 머리 장비
+- 시드 하나로 같은 용병이 항상 같게 나와요 (저장 데이터는 시드와 덮어쓴 값만)
+- 64색 팔레트 제한 옵션
+
+## 라이선스와 출처
+
+코드와 생성되는 도트 이미지는 모두 이 저장소의 직접 작성물이에요. 외부 이미지 에셋을 쓰지 않아요. MIT (LICENSE 참고). 생성 이미지는 출처 표기 없이 상업적으로도 쓸 수 있어요. lintlands 같은 다른 프로젝트의 코드는 복사하지 않았고, "코드로 도트를 그린다"는 접근 방식만 참고했어요.
+
+## 사용
+
+브라우저:
+
+```html
+<script src="src/pixmerc.js"></script>
+<script>
+  const m = PixMerc.create(1234, 'mage');            // 시드, 직업(생략하면 무작위)
+  const c = PixMerc.renderSprite(m, 'walk', 2);        // 32x32 Canvas 객체
+  PixMerc.blitTo(ctx, PixMerc.quantize(c), 0, 0, 4);   // 4배로 그리기, 64색 제한
+</script>
+```
+
+ESM: `import { create, renderSprite } from './dist/pixmerc.mjs'` (`npm run build`로 만들어요).
+
+Node: `const P = require('./src/pixmerc.js')`.
+
+### API
+
+| 함수 | 설명 |
+|---|---|
+| `create(seed, cls?, overrides?)` | 용병 스펙을 만들어요. overrides 예: `{race:'elf', skin:'tan', hair:'red', hairStyle:'ponytail', headgear:'hood', beard:true}` |
+| `renderSprite(spec, anim, frame, expr)` | 32x32 전신 한 프레임. anim: idle, walk, attack, hit |
+| `drawPortrait(spec, expr)` | 24x24 초상 |
+| `spriteAtlas(spec, expr)` / `portraitAtlas(spec)` | 시트와 메타데이터 `{canvas, meta}` |
+| `quantize(canvas, palette?)` | 팔레트 제한 (기본 64색) |
+| `toRGBA(canvas)` / `blitTo(ctx, canvas, x, y, scale)` | ImageData용 배열 / 2D 컨텍스트에 그리기 |
+| `OPTIONS`, `EXPRESSIONS`, `ANIMS` | 선택 가능한 값 목록 |
+
+Canvas 객체는 `{w, h, px}`이고 px는 0xRRGGBB, 투명은 -1이에요.
+
+### 내보내기
+
+```
+node scripts/export.js 11 warrior out/   # sprite_atlas.png, portraits.png, merc.json
+```
+
+## 데모
+
+`demo/index.html`을 브라우저로 열어요. 시드, 직업, 종족, 머리, 장비를 골라 미리 보고, 전체 ZIP(전신 시트, 애니메이션별 PNG, 초상 7표정 PNG, 4배 확대본, JSON)을 한 번에 받을 수 있어요.
+
+## 한계
+
+- 정면 시점만 있어요. 방향 전환은 좌우 반전으로 해결해야 해요.
+- 무기와 장비는 직업당 한 종류예요.
+- 실기기(iPhone) 터치와 성능은 아직 확인하지 못했어요.
