@@ -71,3 +71,16 @@ const map = W.generateValid('dungeon', 40, 30, 1234, { theme: 'cave' });
 console.log(W.asciiMap(map), W.validateMap(map).ok);
 ```
 모든 코드는 직접 작성, 외부 에셋 없음 (MIT).
+
+
+## 게임 개발 도구 (pixmerc-tools)
+
+`src/pixmerc-tools.js` (`PixTools`), 데모 `tools.html`. 전부 직접 작성.
+1. 맵 검증 + ASCII 미리보기 (`PixWorld.validateMap/repairMap/asciiMap`)
+2. 효과음 13종 + BGM 4곡 + 텍스트 패턴 시퀀서 (`PixTools.Audio`, 오실레이터 합성 후 WebAudio 재생, WAV 저장)
+3. 도트 한글 폰트 (`PixTools.Text`, 갈무리9 글리프 데이터, SIL OFL: `fonts/OFL.txt`, `fonts/NOTICE.md`)
+4. 조명 + 파티클 프리셋 9종 (`PixTools.Light`)
+5. 히트스톱, 데미지 숫자, 화면 흔들림, 화면 전환 5종 (`PixTools.Feel`)
+6. 미니맵, 말풍선/대화창, 시드 난수 + 밸류 노이즈 (`PixTools.UI`, `PixTools.RNG`)
+
+폰트 글리프 데이터(`src/galmuri9-data.js`)는 MIT가 아니라 OFL 1.1을 따릅니다.
