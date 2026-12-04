@@ -1,0 +1,10 @@
+{
+  "name": "pixmerc",
+  "version": "0.1.0",
+  "description": "Parts-assembly pixel mercenary generator: 32x32 sprites, 24x24 portraits with 7 expressions, animations. No dependencies.",
+  "main": "src/pixmerc.js",
+  "module": "dist/pixmerc.mjs",
+  "exports": { ".": { "import": "./dist/pixmerc.mjs", "require": "./src/pixmerc.js" } },
+  "scripts": { "build": "node scripts/build.js", "export": "node scripts/export.js", "test": "node scripts/test.js" },
+  "license": "MIT"
+}
