@@ -1,18 +1,18 @@
 # pixmerc
 
-코드로만 그리는 도트 용병 생성기 + 타일/맵 생성기 + 게임 개발 도구 모음. 이미지 에셋이 하나도 없고, 스프라이트·타일·효과음·한글 폰트 렌더링까지 전부 자바스크립트가 계산해서 그려요. 의존성 없는 JS 파일 몇 개로 브라우저와 Node 어디서든 돌아가고, 결과물은 PNG/ZIP/JSON/WAV로보낼 수 있어요.
+코드로만 그리는 도트 용병 생성기 + 타일/맵 생성기 + 게임 개발 도구 모음. 이미지 에셋이 하나도 없고, 스프라이트·타일·효과음·한글 폰트 렌더링까지 전부 자바스크립트가 계산해서 그려요. 의존성 없는 JS 파일 몇 개로 브라우저와 Node 어디서든 돌아가고, 결과물은 PNG/ZIP/JSON/WAV로 보낼 수 있어요.
 
 **라이브 데모:** [용병 생성기](https://sigco3111.github.io/pixmerc/) · [타일/맵 생성기](https://sigco3111.github.io/pixmerc/world.html) · [도구 모음](https://sigco3111.github.io/pixmerc/tools.html)
 
 ## 실제 실행 화면
 
-![용병 생성기: 시드/직업/종족/장비 선택과 전신·초상 미리보기](docs/screens/index-main.png)
+![용병 생성기: 시드/직업/종족/장비 선택과 전신·초상 미리보기](https://raw.githubusercontent.com/sigco3111/pixmerc/main/docs/screens/index-main.png)
 
 |  |  |
 |---|---|
-| ![전체 애니메이션 시트 미리보기](docs/screens/index-sheet.png) | ![초상 7표정과 용병 로스터](docs/screens/index-roster.png) |
-| ![필드 맵 생성 (연못/숲/길/집)](docs/screens/world-field.png) | ![던전 맵 생성 (방+복도)](docs/screens/world-dungeon.png) |
-| ![맵 검증 + ASCII 미리보기](docs/screens/tools-map.png) | ![조명 + 파티클 프리셋](docs/screens/tools-lighting.png) |
+| ![전체 애니메이션 시트 미리보기](https://raw.githubusercontent.com/sigco3111/pixmerc/main/docs/screens/index-sheet.png) | ![초상 7표정과 용병 로스터](https://raw.githubusercontent.com/sigco3111/pixmerc/main/docs/screens/index-roster.png) |
+| ![필드 맵 생성 (연못/숲/길/집)](https://raw.githubusercontent.com/sigco3111/pixmerc/main/docs/screens/world-field.png) | ![던전 맵 생성 (방+복도)](https://raw.githubusercontent.com/sigco3111/pixmerc/main/docs/screens/world-dungeon.png) |
+| ![맵 검증 + ASCII 미리보기](https://raw.githubusercontent.com/sigco3111/pixmerc/main/docs/screens/tools-map.png) | ![조명 + 파티클 프리셋](https://raw.githubusercontent.com/sigco3111/pixmerc/main/docs/screens/tools-lighting.png) |
 
 ## 주요 기능
 
