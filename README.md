@@ -32,6 +32,9 @@
 - 시드 기반 필드/던전 맵 생성, 충돌·출발/도착 데이터 포함
 - BFS 도달 검증 + 자동 수리, ASCII 미리보기, 타일셋+맵 전체 ZIP / 맵 PNG / JSON보내기
 
+### 2.5 몬스터 생성기 (`src/pixmerc-monster.js`, 도구 7번)
+종 규칙표(이름 키워드 → 종족/AI 유형/가문), ID 해시로 고정되는 외형과 장단점 특성 쌍, 졸개/정예/우두머리 등급, 챔피언 승급, 보스 가문 호칭, 동시 공격 제한(`attackToken`). 몸은 용병 모델의 변형이라 정면 도트이고 슬라임 같은 다른 체형은 못 그린다. 다른 저장소의 코드와 스프라이트는 쓰지 않았고 개념만 참고했다.
+
 ### 3. 게임 개발 도구 (`src/pixmerc-tools.js`)
 
 1. 맵 검증 + ASCII 미리보기
@@ -114,6 +117,7 @@ index.html / world.html / tools.html   데모 3종 (site.css, site.js 공통)
 src/pixmerc.js        용병 생성기 코어
 src/pixmerc-world.js  타일/맵 생성기
 src/pixmerc-tools.js  오디오/폰트/조명/타격감/UI 도구
+src/pixmerc-monster.js  몬스터 생성기 (규칙표, 시드 변형, 등급, 특성)
 src/pixmerc-zip.js    ZIP + PNG writer
 src/galmuri9-data.js  갈무리9 글리프 데이터 (OFL)
 dist/pixmerc.mjs      ESM 번들 (npm run build)
@@ -134,3 +138,4 @@ docs/screens/         README 스크린샷 (실행 화면 캡처)
 - 정면 시점만 제공. 방향 전환은 좌우 반전으로 처리해야 해요
 - 효과음/BGM은 테스트로 합성을 검증했지만 실제 청감 튜닝은 아직이에요
 - iPhone 실기기 터치/성능은 아직 확인하지 못했어요
+

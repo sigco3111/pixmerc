@@ -8,7 +8,7 @@
 </head>
 <body>
 <header class="site"><div class="top"><h1>pixmerc 게임 개발 도구 모음<small>맵 검증 · 효과음 · 한글 도트 폰트 · 조명 · 타격감 · UI · 전부 코드로 그림 (MIT)</small></h1><nav><a href="./">용병 생성기</a><a href="world.html">타일/맵</a><a href="tools.html" class="on">도구 모음</a><a href="https://github.com/sigco3111/pixmerc">GitHub</a></nav></div><canvas id="hero" aria-hidden="true"></canvas></header>
-<nav class="toc"><a href="#t1">1 맵 검증</a><a href="#t2">2 효과음/배경음</a><a href="#t3">3 도트 한글 폰트</a><a href="#t4">4 조명/파티클</a><a href="#t5">5 타격감</a><a href="#t6">6 미니맵/대화창/노이즈</a></nav>
+<nav class="toc"><a href="#t1">1 맵 검증</a><a href="#t2">2 효과음/배경음</a><a href="#t3">3 도트 한글 폰트</a><a href="#t4">4 조명/파티클</a><a href="#t5">5 타격감</a><a href="#t6">6 미니맵/대화창/노이즈</a><a href="#t7">7 몬스터 생성</a></nav>
 
 <section class="tool" id="t1"><div class="panel"><h2 style="margin-top:0">1. 맵 검증기 + ASCII 미리보기</h2>
  <div class="grid"><div style="max-width:300px">
@@ -45,7 +45,15 @@ HP 120/340  가나다라마바사 ABC abc 123</textarea>
  <div class="grid"><div><label>미니맵 (시드 맵)</label><canvas id="m-mini"></canvas></div><div><label>말풍선</label><canvas id="m-bub"></canvas><br><canvas id="m-box" style="margin-top:8px"></canvas><div class="btns"><button id="m-next" class="pri">다음 대사</button></div></div><div><label>밸류 노이즈 (시드 <input type="number" id="m-seed" value="7" style="width:70px;display:inline">)</label><canvas id="m-noise"></canvas></div></div>
  <div class="btns"><button id="m-zip">ZIP (PNG들 + 난수 샘플 JSON)</button></div></div></section>
 
-<script src="src/pixmerc.js"></script><script src="src/pixmerc-world.js"></script><script src="src/pixmerc-tools.js"></script><script src="src/galmuri9-data.js"></script><script src="src/pixmerc-zip.js"></script>
+<section class="tool" id="t7"><div class="panel"><h2 style="margin-top:0">7. 몬스터 생성기 (규칙표 + 시드 변형 + 등급 + 특성)</h2>
+ <div class="row"><div><label>ID / 시드 (같으면 같은 몬스터)</label><input type="text" id="mo-id" value="wolf-1"></div><div><label>적 이름 (종 규칙표)</label><select id="mo-name"></select></div><div><label>등급</label><select id="mo-rank"><option value="minion">졸개</option><option value="elite">정예</option><option value="boss">우두머리 (2배)</option></select></div></div>
+ <div class="btns"><button id="mo-gen" class="pri">생성</button><button id="mo-pack">무리 8마리</button><button id="mo-rand">새 시드</button><button id="mo-zip">ZIP (PNG + JSON)</button></div>
+ <div class="stage" style="margin-top:8px"><div id="mo-grid" style="display:flex;flex-wrap:wrap;gap:10px"></div></div>
+ <pre id="mo-info" style="max-height:220px;overflow:auto"></pre>
+ <details><summary>규칙표 보기 (종 키워드 → 종족, AI 유형, 가문)</summary><pre id="mo-rules"></pre></details>
+ <div class="s" style="opacity:.75;font-size:12px;margin-top:6px">용병 모델의 종족/피부/머리/뿔/귀/흉터 변형으로 그린다. 정면 도트라 슬라임 같은 다른 체형은 못 그린다. 졸개 중 약 12%는 챔피언(정예)으로 승급한다. 동시 공격 제한은 <code>PixMonster.attackToken(n)</code>.</div></div></section>
+
+<script src="src/pixmerc.js"></script><script src="src/pixmerc-world.js"></script><script src="src/pixmerc-tools.js"></script><script src="src/galmuri9-data.js"></script><script src="src/pixmerc-zip.js"></script><script src="src/pixmerc-monster.js"></script>
 <script>
 const P = PixMerc, W = PixWorld, T = PixTools, Z = PixZip, $ = (i) => document.getElementById(i), C = P.Canvas;
 const paint = (cv, c, s = 1) => { cv.width = c.w * s; cv.height = c.h * s; cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); P.blitTo(cv.getContext('2d'), c, 0, 0, s); };
@@ -115,9 +123,24 @@ $('m-next').onclick = () => { if (!dlg.advance()) { dlg.i = 0; dlg.t = 0; } };
 let dl = performance.now(), mt = 0; function mLoop(now) { const dt = (now - dl) / 1000; dl = now; mt += dt; dlg.update(dt); paint($('m-box'), dlg.draw({ maxW: 150 }), 3); if (mmap && Math.floor(mt * 4) !== Math.floor((mt - dt) * 4)) paint($('m-mini'), T.UI.minimap(mmap, { scale: 3, player: mmap.spawn, time: mt }), 2); requestAnimationFrame(mLoop); }
 $('m-zip').onclick = async () => { const r = T.RNG.rng(+$('m-seed').value || 1), sample = Array.from({ length: 20 }, () => +r().toFixed(6)); saveZip([await PNGF('minimap.png', T.UI.minimap(mmap, { scale: 3, player: mmap.spawn }), 2), await PNGF('bubble.png', T.UI.bubble('안녕! 오늘도 모험이야?', { style: 'bubble', maxW: 96 }), 3), await PNGF('dialogue_box.png', T.UI.bubble('어서 와, 용병. 이번 의뢰는 북쪽 동굴이야.', { maxW: 150 }), 3), await PNGF('value_noise.png', T.RNG.noiseCanvas(64, 64, +$('m-seed').value || 1, 9), 4), { name: 'rng_sample.json', data: txt(JSON.stringify({ seed: +$('m-seed').value || 1, first20: sample })) }], 'pixmerc_ui.zip'); };
 
+
+// ---- 7 monsters ----
+const MN = PixMonster; let moList = [];
+(function () { const names = ['들늑대', '독거미', '고블린 정찰병', '동굴 트롤', '해골 병사', '서리 마녀', '산적', '늑대 인간']; $('mo-name').innerHTML = names.map((n) => '<option>' + n + '</option>').join(''); $('mo-rules').textContent = MN.SPECIES.map((s) => s.id + ': ' + s.kw.join('/') + ' -> ' + s.race + ', AI ' + s.ai + ', 가문 ' + s.fam).join('\n') + '\n\n특성(장점/단점): ' + MN.TRAITS.map((t) => t.name).join(', '); })();
+function moCard(m) {
+  const o = P.create(m.seed, m.cls, Object.assign({}, m.ov)), c = P.renderSprite(o, 'idle', 0, 'angry'), cv = document.createElement('canvas'); paint(cv, c, 4 * m.scale); cv.style.transform = 'scaleX(-1)'; cv.style.imageRendering = 'pixelated';
+  const d = document.createElement('div'); d.style.textAlign = 'center'; d.appendChild(cv); const l = document.createElement('div'); l.style.fontSize = '12px'; l.textContent = (m.champion ? '챔피언 ' : '') + (m.title || m.rankName) + ' · ' + m.species; d.appendChild(l); const t = document.createElement('div'); t.style.cssText = 'font-size:11px;opacity:.8'; t.textContent = m.traits.map((x) => x.name).join(', ') || '특성 없음'; d.appendChild(t); return d; }
+function moShow(list) { moList = list; $('mo-grid').innerHTML = ''; list.forEach((m) => $('mo-grid').appendChild(moCard(m))); $('mo-info').textContent = list.map((m) => m.id + '  ' + m.rankName + (m.champion ? '(챔피언 승급)' : '') + '  종 ' + m.species + '  AI ' + m.ai + '  가문 ' + m.family + '  특성 ' + (m.traits.map((t) => t.name + '(+' + Object.keys(t.up).join('/') + ' -' + Object.keys(t.down).join('/') + ')').join(' ') || '-') + '  배율 공 ' + m.mod.pow.toFixed(2) + ' 방 ' + m.mod.def.toFixed(2) + ' 속 ' + m.mod.spd.toFixed(2)).join('\n'); }
+$('mo-gen').onclick = () => moShow([MN.gen($('mo-id').value, $('mo-name').value, $('mo-rank').value)]);
+$('mo-pack').onclick = () => moShow(Array.from({ length: 8 }, (_, i) => MN.gen($('mo-id').value + ':' + i, $('mo-name').value, i === 7 && $('mo-rank').value === 'boss' ? 'boss' : i % 4 === 3 && $('mo-rank').value !== 'minion' ? 'elite' : 'minion')));
+$('mo-rand').onclick = () => { $('mo-id').value = 'm-' + Math.floor(Math.random() * 99999); $('mo-gen').onclick(); };
+$('mo-zip').onclick = async () => { const F = [{ name: 'monsters.json', data: txt(JSON.stringify(moList, null, 1)) }]; for (let i = 0; i < moList.length; i++) { const m = moList[i], o = P.create(m.seed, m.cls, Object.assign({}, m.ov)); F.push(await PNGF('monster-' + i + '.png', P.renderSprite(o, 'idle', 0, 'angry'), 4 * m.scale)); } saveZip(F, 'pixmerc-monsters.zip'); };
+$('mo-gen').onclick();
+
 (async () => { await T.Text.loadFont(window.GALMURI9_B64); fDraw(); vGen(); setPreset('fire'); mDraw(); requestAnimationFrame(lLoop); requestAnimationFrame(gLoop); requestAnimationFrame(mLoop); window.__ready = true; })().catch((e) => { document.body.insertAdjacentHTML('afterbegin', '<pre style="color:#f88">오류: ' + e.message + '</pre>'); });
 </script>
 <footer class="site"><b>pixmerc</b> · MIT © 2026 sigco3111 · 모든 스프라이트, 타일, 소리는 코드로 생성 · 화면 글꼴 <a href="https://github.com/quiple/galmuri">갈무리</a> (OFL) · 새 버전이 안 보이면 강력 새로고침 (Ctrl/Cmd+Shift+R, 아이폰은 탭을 닫고 다시 열기)</footer>
 <script src="site.js"></script>
 </body>
 </html>
+
