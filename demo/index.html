@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pixmerc 도트 용병 생성기 데모</title>
+<style>
+:root{--bg:#1e1a2b;--panel:#2a2338;--line:#463a63;--fg:#efe9ff;--dim:#9d92bb;--acc:#e8b948}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+header{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:17px;margin:0}header span{color:var(--dim);font-size:12px}
+main{display:grid;grid-template-columns:300px 1fr;gap:12px;padding:12px;max-width:1200px;margin:0 auto}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+label{display:block;color:var(--dim);font-size:12px;margin:8px 0 3px}
+select,input[type=number],input[type=text]{width:100%;background:#17131f;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.chk{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}.chk label{margin:0;color:var(--fg);display:flex;gap:5px;align-items:center}
+button{background:#3a2f55;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit;cursor:pointer}
+button:hover{background:#4a3d6c}button.pri{background:var(--acc);color:#241a2e;border-color:var(--acc);font-weight:700}
+button.on{outline:2px solid var(--acc)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+canvas{image-rendering:pixelated;background:#17131f;border:1px solid var(--line);border-radius:6px}
+.stage{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.stage figure{margin:0}figcaption{color:var(--dim);font-size:12px;margin-top:4px}
+h2{font-size:13px;margin:14px 0 6px;color:var(--acc)}
+#roster{display:flex;gap:6px;flex-wrap:wrap}#roster canvas{cursor:pointer;width:64px;height:64px}
+small{color:var(--dim)}
+</style>
+</head>
+<body>
+<header><h1>pixmerc 도트 용병 생성기</h1><span>32x32 전신, 24x24 초상 7표정, 애니메이션. 코드 생성이라 에셋 저작권 문제 없음 (MIT)</span></header>
+<main>
+ <section class="panel" id="ctl">
+  <div class="row"><div><label>시드</label><input type="number" id="seed" value="11"></div><div><label>&nbsp;</label><button id="rand" class="pri" style="width:100%">무작위</button></div></div>
+  <label>직업</label><select id="cls"></select>
+  <div class="row"><div><label>종족</label><select id="race"></select></div><div><label>피부</label><select id="skin"></select></div></div>
+  <div class="row"><div><label>머리 모양</label><select id="hairStyle"></select></div><div><label>머리 색</label><select id="hair"></select></div></div>
+  <label>머리 장비</label><select id="headgear"></select>
+  <label>무기 (검사: 검/도끼/창, 사제: 지팡이/철퇴)</label><select id="weapon"><option value="">자동(시드)</option><option value="sword">검</option><option value="axe">도끼</option><option value="spear">창</option><option value="staff">지팡이</option><option value="mace">철퇴</option></select>
+  <div class="chk"><label><input type="checkbox" id="beard"> 수염</label><label><input type="checkbox" id="scar"> 흉터</label><label><input type="checkbox" id="cape"> 망토</label><label><input type="checkbox" id="pal" checked> 64색 제한</label></div>
+  <small>"자동"은 시드가 정함. 바꾸면 해당 항목만 고정돼요.</small>
+  <h2>다운로드</h2>
+  <div class="btns"><button class="pri" id="zip">전체 ZIP (모든 PNG + JSON)</button></div>
+  <div class="btns"><button id="d-atlas">전신 시트</button><button id="d-anims">애니메이션 4종</button><button id="d-port">초상 7표정</button><button id="d-json">JSON</button></div>
+  <small id="msg"></small>
+ </section>
+ <section class="panel">
+  <div class="stage">
+   <figure><canvas id="cv-big" width="160" height="160"></canvas><figcaption>전신 (애니메이션)</figcaption></figure>
+   <figure><canvas id="cv-por" width="144" height="144"></canvas><figcaption>초상 (표정)</figcaption></figure>
+  </div>
+  <h2>애니메이션</h2><div class="btns" id="anims"></div>
+  <h2>표정</h2><div class="btns" id="exprs"></div>
+  <h2>전체 시트 미리보기</h2>
+  <canvas id="cv-atlas"></canvas> <canvas id="cv-pstrip"></canvas>
+  <h2>용병 12명 (클릭하면 불러옴)</h2><div id="roster"></div>
+ </section>
+</main>
+<script src="../src/pixmerc.js"></script>
+<script>
+const P = PixMerc, O = P.OPTIONS;
+const KO = {warrior:'검사',archer:'궁수',mage:'마법사',cleric:'사제',rogue:'도적',human:'인간',elf:'엘프',orc:'오크',beast:'수인(고양이 귀)',horned:'뿔족',orc:'오크',
+ fair:'밝은 피부',tan:'황갈색',brown:'갈색',dark:'어두운 갈색',pale:'창백한 피부',black:'검정',blond:'금발',red:'빨강',white:'흰색',blue:'파랑',green:'초록',pink:'분홍',
+ short:'짧은 머리',long:'긴 머리',spiky:'뾰족 머리',bun:'쪽머리',ponytail:'포니테일',mohawk:'모히칸',bald:'민머리',helm:'투구',wizard:'마법사 모자',hood:'후드',headband:'머리띠',circlet:'서클릿',
+ idle:'대기',walk:'걷기',run:'달리기',attack:'공격(직업 기본)',atk_slash:'공격: 베기',atk_thrust:'공격: 찌르기',atk_smash:'공격: 내려치기',atk_shoot:'공격: 활 쏘기',atk_cast:'공격: 시전',atk_combo:'공격: 연타',skill:'스킬(직업별)',guard:'방어',dodge:'회피',hit:'피격',down:'쓰러짐',rest:'휴식',victory:'승리',jump:'점프',talk:'대화',sad:'슬픔',alert:'경계',ready:'전투 대기',chant:'영창',item:'아이템 사용',escape:'도주',weak:'빈사',abnormal:'이상 상태',sleep:'수면',bow:'인사',calm:'평온',happy:'기쁨',angry:'분노',fear:'공포',sly:'교활',hungry:'허기',dominant:'지배'};
+const $ = (id) => document.getElementById(id);
+function fill(id, arr, auto = true) { const s = $(id); s.innerHTML = (auto ? '<option value="">자동(시드)</option>' : '') + arr.map((v) => `<option value="${v}">${KO[v] ?? v}</option>`).join(''); }
+fill('cls', O.classes); fill('race', O.races); fill('skin', O.skins); fill('hairStyle', O.hairStyles); fill('hair', O.hairColors);
+$('headgear').innerHTML = '<option value="">자동(시드)</option><option value="none">없음</option>' + O.headgear.filter(Boolean).map((v) => `<option value="${v}">${KO[v]}</option>`).join('');
+let anim = location.hash === '#shot' ? 'victory' : 'idle', expr = 'calm', merc, tick = 0;
+const pending = { beard: null, scar: null, cape: null };
+['beard', 'scar', 'cape'].forEach((k) => $(k).addEventListener('change', () => { pending[k] = $(k).checked; rebuild(); }));
+function spec() {
+  const o = {}; for (const k of ['race', 'skin', 'hairStyle', 'hair', 'weapon']) if ($(k).value) o[k] = $(k).value;
+  if ($('headgear').value) o.headgear = $('headgear').value === 'none' ? null : $('headgear').value;
+  for (const k of ['beard', 'scar', 'cape']) if (pending[k] !== null) o[k] = pending[k];
+  return o;
+}
+const q = (c) => ($('pal').checked ? P.quantize(c) : c);
+function rebuild(keepChecks) {
+  merc = P.create(+$('seed').value || 1, $('cls').value || undefined, spec());
+  if (!keepChecks) { $('beard').checked = !!merc.beard; $('scar').checked = !!merc.scar; $('cape').checked = !!merc.cape; }
+  draw();
+}
+function paint(cv, c, scale) { cv.width = c.w * scale; cv.height = c.h * scale; P.blitTo(cv.getContext('2d'), c, 0, 0, scale); }
+function draw() {
+  const frames = P.animFrames(merc, anim);
+  paint($('cv-big'), q(P.renderSprite(merc, anim, tick % frames, expr)), 5);
+  paint($('cv-por'), q(P.drawPortrait(merc, expr)), 6);
+}
+function previews() {
+  paint($('cv-atlas'), q(P.spriteAtlas(merc, expr).canvas), 3); paint($('cv-pstrip'), q(P.portraitAtlas(merc).canvas), 3);
+}
+setInterval(() => { tick++; draw(); }, 220);
+$('anims').innerHTML = O.anims.map((a) => `<button data-a="${a}">${KO[a]}</button>`).join('');
+$('exprs').innerHTML = O.expressions.map((e) => `<button data-e="${e}">${KO[e]}</button>`).join('');
+function marks() { document.querySelectorAll('#anims button').forEach((b) => b.classList.toggle('on', b.dataset.a === anim)); document.querySelectorAll('#exprs button').forEach((b) => b.classList.toggle('on', b.dataset.e === expr)); }
+$('anims').onclick = (e) => { if (e.target.dataset.a) { anim = e.target.dataset.a; tick = 0; marks(); } };
+$('exprs').onclick = (e) => { if (e.target.dataset.e) { expr = e.target.dataset.e; marks(); previews(); } };
+['seed', 'cls', 'race', 'skin', 'hairStyle', 'hair', 'headgear', 'weapon', 'pal'].forEach((id) => $(id).addEventListener('change', () => { rebuild(id !== 'seed' && id !== 'cls' && id !== 'race'); previews(); renderRoster(); }));
+$('rand').onclick = () => { $('seed').value = Math.floor(Math.random() * 99999) + 1; ['race', 'skin', 'hairStyle', 'hair', 'headgear', 'weapon'].forEach((k) => ($(k).value = '')); pending.beard = pending.scar = pending.cape = null; rebuild(); previews(); };
+function renderRoster() {
+  const box = $('roster'); box.innerHTML = '';
+  for (let i = 0; i < 12; i++) { const s = 11 + i * 12, cls = O.classes[i % 5], m = P.create(s, cls), cv = document.createElement('canvas'); paint(cv, q(P.drawSprite(m, {})), 2); cv.onclick = () => { $('seed').value = s; $('cls').value = cls; ['race', 'skin', 'hairStyle', 'hair', 'headgear', 'weapon'].forEach((k) => ($(k).value = '')); pending.beard = pending.scar = pending.cape = null; rebuild(); previews(); window.scrollTo(0, 0); }; box.appendChild(cv); }
+}
+// ---------- export ----------
+const blobOf = (c, scale = 1) => new Promise((res) => { const cv = document.createElement('canvas'); paint(cv, c, scale); cv.toBlob(res, 'image/png'); });
+function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function crcT() { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; }
+const CT = crcT(); const crc32 = (u) => { let r = 0xffffffff; for (let i = 0; i < u.length; i++) r = CT[(r ^ u[i]) & 255] ^ (r >>> 8); return (r ^ 0xffffffff) >>> 0; };
+function zipStore(files) { // files: [{name, data:Uint8Array}] store-only zip
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const w16 = (v, n) => { v.push(n & 255, (n >> 8) & 255); }, w32 = (v, n) => { v.push(n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >>> 24) & 255); };
+  for (const f of files) {
+    const nm = enc.encode(f.name), cr = crc32(f.data), h = []; w32(h, 0x04034b50); w16(h, 20); w16(h, 0x0800); w16(h, 0); w16(h, 0); w16(h, 0x21); w32(h, cr); w32(h, f.data.length); w32(h, f.data.length); w16(h, nm.length); w16(h, 0);
+    parts.push(new Uint8Array(h), nm, f.data);
+    const c = []; w32(c, 0x02014b50); w16(c, 20); w16(c, 20); w16(c, 0x0800); w16(c, 0); w16(c, 0); w16(c, 0x21); w32(c, cr); w32(c, f.data.length); w32(c, f.data.length); w16(c, nm.length); w16(c, 0); w16(c, 0); w16(c, 0); w16(c, 0); w32(c, 0); w32(c, off);
+    cen.push(new Uint8Array(c), nm); off += h.length + nm.length + f.data.length;
+  }
+  let cs = 0; for (const p of cen) cs += p.length; const e = []; w32(e, 0x06054b50); w16(e, 0); w16(e, 0); w16(e, files.length); w16(e, files.length); w32(e, cs); w32(e, off); w16(e, 0);
+  return new Blob([...parts, ...cen, new Uint8Array(e)], { type: 'application/zip' });
+}
+const u8 = async (blob) => new Uint8Array(await blob.arrayBuffer());
+async function allFiles() {
+  const name = `merc_${$('seed').value}_${merc.cls}`, F = [], add = async (n, c, s = 1) => F.push({ name: `${name}/${n}`, data: await u8(await blobOf(c, s)) });
+  await add('sprite_atlas.png', q(P.spriteAtlas(merc, expr).canvas)); await add('sprite_atlas@4x.png', q(P.spriteAtlas(merc, expr).canvas), 4);
+  for (const a of O.anims) { const fr = P.animFrames(merc, a), sh = new P.Canvas(fr * 32, 32); for (let f = 0; f < fr; f++) { const c = q(P.renderSprite(merc, a, f, expr)); for (let i = 0; i < 32 * 32; i++) { const v = c.px[i]; if (v !== -1) sh.px[(i >> 5) * sh.w + f * 32 + (i & 31)] = v; } } await add(`anim/${a}.png`, sh); await add(`anim/${a}@4x.png`, sh, 4); }
+  await add('portraits_strip.png', q(P.portraitAtlas(merc).canvas)); await add('portraits_strip@4x.png', q(P.portraitAtlas(merc).canvas), 4);
+  for (const e of O.expressions) await add(`portrait/${e}.png`, q(P.drawPortrait(merc, e)), 1);
+  const meta = JSON.stringify({ spec: merc, seed: +$('seed').value, palette64: $('pal').checked, sprites: P.spriteAtlas(merc).meta, portraits: P.portraitAtlas(merc).meta, note: 'sprite cell 32x32, portrait cell 24x24' }, null, 1);
+  F.push({ name: `${name}/merc.json`, data: new TextEncoder().encode(meta) });
+  return { name, F, meta };
+}
+const say = (t) => ($('msg').textContent = t);
+$('zip').onclick = async () => { say('만드는 중…'); const { name, F } = await allFiles(); download(zipStore(F), name + '.zip'); say(`${F.length}개 파일 ZIP 저장`); };
+$('d-atlas').onclick = async () => { download(await blobOf(q(P.spriteAtlas(merc, expr).canvas), 1), `merc_${$('seed').value}_atlas.png`); };
+$('d-anims').onclick = async () => { const { name, F } = await allFiles(); download(zipStore(F.filter((f) => f.name.includes('/anim/'))), name + '_anims.zip'); };
+$('d-port').onclick = async () => { download(await blobOf(q(P.portraitAtlas(merc).canvas), 1), `merc_${$('seed').value}_portraits.png`); };
+$('d-json').onclick = async () => { const { meta } = await allFiles(); download(new Blob([meta], { type: 'application/json' }), `merc_${$('seed').value}.json`); };
+window.__ready = true;
+rebuild(); previews(); renderRoster(); marks();
+if (location.hash === '#autotest') allFiles().then(({ F }) => { const z = zipStore(F); document.body.insertAdjacentHTML('afterbegin', '<h1 style="color:#7dff9a;font-size:40px">ZIPTEST files=' + F.length + ' bytes=' + z.size + '</h1>'); document.title = 'ZIPTEST files=' + F.length + ' bytes=' + z.size + ' anims=' + O.anims.length; }).catch((e) => { document.title = 'ZIPFAIL ' + e; });
+</script>
+</body>
+</html>
