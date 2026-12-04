@@ -51,16 +51,32 @@
     mage: { main: hex('#5a4bb0'), trim: hex('#e2b653'), under: hex('#3a2f78') },
     cleric: { main: hex('#e9e6ef'), trim: hex('#d9a93b'), under: hex('#b9b3c9') },
     rogue: { main: hex('#3e4457'), trim: hex('#b8412f'), under: hex('#2a2d3d') },
+    knight: { main: hex('#9aa3b8'), trim: hex('#2f5ab8'), under: hex('#3a3f55') },
+    monk: { main: hex('#e08a2f'), trim: hex('#b8412f'), under: hex('#7a4a22') },
+    alchemist: { main: hex('#d9d2b8'), trim: hex('#4fa86a'), under: hex('#5a4a3a') },
+    bard: { main: hex('#c0452f'), trim: hex('#e2b653'), under: hex('#3a2f5a') },
+    summoner: { main: hex('#3a8a7a'), trim: hex('#e2b653'), under: hex('#25594f') },
+    samurai: { main: hex('#9a2f2f'), trim: hex('#d9a93b'), under: hex('#2f2f45') },
+    necro: { main: hex('#3a2f4a'), trim: hex('#9a4fe0'), under: hex('#221a30') },
+    gunner: { main: hex('#8a5a3a'), trim: hex('#d9a93b'), under: hex('#3a3040') },
   };
   const VARIANTS = {
     warrior: [{}, { main: hex('#6f86b8'), trim: hex('#e2b653') }, { main: hex('#a08a6a'), trim: hex('#3f6aa8') }, { main: hex('#5f6678'), trim: hex('#8a3fb8'), under: hex('#3a3a4a') }],
     archer: [{}, { main: hex('#8a6a3f'), trim: hex('#4f8a4a') }, { main: hex('#3f6a8a'), trim: hex('#e2b653') }, { main: hex('#6a4f8a'), trim: hex('#a8d65f') }],
     mage: [{}, { main: hex('#b8412f'), trim: hex('#ffe27a'), under: hex('#7a2a24') }, { main: hex('#2f8a8a'), trim: hex('#e9e6ef'), under: hex('#1f5a5a') }, { main: hex('#3a3a58'), trim: hex('#d6709f'), under: hex('#24243a') }],
     cleric: [{}, { main: hex('#cfe6d8'), trim: hex('#4f9a6a'), under: hex('#9ab8a8') }, { main: hex('#e8d9c4'), trim: hex('#b8412f'), under: hex('#bba98f') }, { main: hex('#d9d6f2'), trim: hex('#5a4bb0'), under: hex('#a8a4cf') }],
+    knight: [{}, { main: hex('#b8b0a0'), trim: hex('#c0452f') }, { main: hex('#6a7288'), trim: hex('#e2b653'), under: hex('#2a2d3d') }, { main: hex('#7a6fa0'), trim: hex('#e9e6ef'), under: hex('#3a3358') }],
+    monk: [{}, { main: hex('#e9e6ef'), trim: hex('#3f68b8'), under: hex('#b9b3c9') }, { main: hex('#4f9a6a'), trim: hex('#e2b653'), under: hex('#2f5a40') }, { main: hex('#3a3a4a'), trim: hex('#c0452f'), under: hex('#26262f') }],
+    alchemist: [{}, { main: hex('#c9d8e6'), trim: hex('#e0453a'), under: hex('#4a5a6a') }, { main: hex('#b8a0d0'), trim: hex('#ffe27a'), under: hex('#4a3a5a') }, { main: hex('#e6c9a0'), trim: hex('#5fd3e6'), under: hex('#6a4a2a') }],
+    bard: [{}, { main: hex('#3f68b8'), trim: hex('#ffe27a'), under: hex('#2a2f5a') }, { main: hex('#4f9a6a'), trim: hex('#e9e6ef'), under: hex('#2f5a40') }, { main: hex('#8a3fb8'), trim: hex('#f0a0d0'), under: hex('#3a2a5a') }],
+    summoner: [{}, { main: hex('#7a4fb8'), trim: hex('#7fe3ff'), under: hex('#4a2f78') }, { main: hex('#b8412f'), trim: hex('#e9e6ef'), under: hex('#7a2a24') }, { main: hex('#3f68b8'), trim: hex('#ffe27a'), under: hex('#2a4a88') }],
+    samurai: [{}, { main: hex('#2f3f6a'), trim: hex('#e9e6ef'), under: hex('#22223a') }, { main: hex('#2f2f3a'), trim: hex('#c0452f'), under: hex('#1a1a24') }, { main: hex('#3a6a4a'), trim: hex('#d9a93b'), under: hex('#24342a') }],
+    necro: [{}, { main: hex('#2f3a3a'), trim: hex('#7dff9a'), under: hex('#1a2424') }, { main: hex('#4a2a2a'), trim: hex('#e0453a'), under: hex('#2a1a1a') }, { main: hex('#2a3050'), trim: hex('#7fe3ff'), under: hex('#181c34') }],
+    gunner: [{}, { main: hex('#3a3a4a'), trim: hex('#c0452f'), under: hex('#26262f') }, { main: hex('#6a7a4a'), trim: hex('#e9e6ef'), under: hex('#3a4228') }, { main: hex('#7a3a3a'), trim: hex('#5fd3e6'), under: hex('#2a2030') }],
     rogue: [{}, { main: hex('#5a3f3f'), trim: hex('#e2b653'), under: hex('#3a2626') }, { main: hex('#2f5a4a'), trim: hex('#a8d65f'), under: hex('#1f3a30') }, { main: hex('#4a4a5a'), trim: hex('#5fd3e6'), under: hex('#2a2a38') }],
   };
   const CLS = (m) => Object.assign({}, CLASS[m.cls], VARIANTS[m.cls][m.variant || 0]);
-  const METAL = hex('#b5bdcc'), WOOD = hex('#8a5a2d'), GOLD = hex('#e8b948'), WHITE = hex('#fafafa'), INK = hex('#241a2e');
+  const METAL = hex('#b5bdcc'), WOOD = hex('#8a5a2d'), GOLD = hex('#e8b948'), WHITE = hex('#fafafa'), INK = hex('#241a2e'), BONE = hex('#e8e2cf'), STEEL = hex('#4a4f5e');
 
   // ---------- head ----------
   // box: x0,y0,w,h of the face. big=true for portrait detail.
@@ -162,6 +178,21 @@
     } else if (g === 'headband') {
       c.rect(x0, y0 + 2, w, 1, cl.trim);
       c.pts([[x0 + w, y0 + 3], [x0 + w + 1, y0 + 4], [x0 + w, y0 + 4]], cl.trim);
+    } else if (g === 'goggles') {
+      c.rect(x0, y0 + 1, w, 1, hex('#5a3a2a'));
+      for (const lx of [x0 + 1, x0 + w - 5]) { c.rect(lx, y0 - 2, 4, 3, GOLD); c.rect(lx + 1, y0 - 1, 2, 1, hex('#7fe3ff')); c.set(lx + 1, y0 - 1, WHITE); }
+    } else if (g === 'bardhat') {
+      c.fillMask(blob(x0 + w / 2, y0 - 0.5, w / 2 + 1.5, 3.2, 2), cl.main);
+      c.rect(x0 - 1, y0, w + 2, 1, shade(cl.main, 0.25)); c.rect(x0, y0 - 1, w, 1, cl.trim);
+      c.pts([[x0 + w, y0 - 2], [x0 + w + 1, y0 - 3], [x0 + w + 2, y0 - 4], [x0 + w + 3, y0 - 4], [x0 + w + 1, y0 - 2]], WHITE); c.pts([[x0 + w + 2, y0 - 3]], hex('#ff8fb0'));
+    } else if (g === 'kabuto') {
+      const dk = hex('#33334a');
+      c.fillMask((x, y) => blob(x0 + w / 2, y0 + 1, w / 2 + 1.4, 4.4, 2)(x, y) && y < y0 + 3, dk);
+      c.rect(x0 - 2, y0 + 2, 2, 5, dk); c.rect(x0 + w, y0 + 2, 2, 5, dk); c.rect(x0, y0 + 2, w, 1, cl.trim);
+      const mx = Math.floor(x0 + w / 2); c.pts([[mx - 3, y0 - 4], [mx - 2, y0 - 3], [mx - 1, y0 - 3], [mx, y0 - 2], [mx + 1, y0 - 3], [mx + 2, y0 - 3], [mx + 3, y0 - 4]], cl.trim);
+    } else if (g === 'gunhat') {
+      c.rect(x0 - 3, y0 - 1, w + 6, 2, shade(cl.main, 0.25)); c.pts([[x0 - 3, y0 - 2], [x0 + w + 2, y0 - 2]], shade(cl.main, 0.25));
+      c.rectS(x0 + 1, y0 - 5, w - 2, 4, cl.main); c.rect(x0 + 1, y0 - 2, w - 2, 1, cl.trim);
     } else if (g === 'circlet') {
       c.rect(x0 + 1, y0 + 1, w - 2, 1, GOLD); c.pts([[x0 + Math.floor(w / 2), y0]], hex('#5fd3e6'));
     }
@@ -236,16 +267,22 @@
     const hy = 5 + bob; // head top
     // back layer: cape / quiver
     if (m.cls === 'rogue' || m.cls === 'warrior' && m.cape) c.rectS(cx - 6, hy + 11, 12, 11, m.cls === 'rogue' ? shade(cl.main, 0.2) : cl.trim, {});
+    if ((m.cls === 'knight' || m.cls === 'bard') && m.cape) c.rectS(cx - 6, hy + 11, 12, 12, cl.trim, {});
+    if (m.cls === 'necro') c.fillMask((x, y) => x >= cx - 7 && x < cx + 7 && y >= hy + 10 && y < hy + 25 && !(y >= hy + 22 && (x + y) % 3 === 0), shade(cl.main, 0.25));
+    if (m.cls === 'alchemist') { c.rectS(cx + 3, hy + 9, 4, 10, hex('#6a7a5a')); c.rect(cx + 4, hy + 10, 2, 3, cl.trim); c.pts([[cx + 4, hy + 8], [cx + 5, hy + 8]], hex('#9ab8a8')); }
     if (m.cls === 'archer') { c.rectS(cx + 2, hy + 9, 3, 9, WOOD); c.pts([[cx + 3, hy + 8], [cx + 4, hy + 7], [cx + 2, hy + 8]], hex('#e8d9b0')); }
     // legs
     const legC = cl.under, bootC = hex('#4a3426');
     const lL = o.legL ?? 0, lR = o.legR ?? 0;
     c.rectS(cx - 3, hy + 19, 3, 5 - lL, legC); c.rectS(cx, hy + 19, 3, 5 - lR, legC);
     c.rectS(cx - 4, hy + 23 - lL, 4, 3, bootC); c.rectS(cx, hy + 23 - lR, 4, 3, bootC);
+    if (m.cls === 'monk' || m.cls === 'samurai') { c.rectS(cx - 5, hy + 19, 5, 4 - lL, cl.under); c.rectS(cx, hy + 19, 5, 4 - lR, cl.under); }
     // torso
     const torso = (x, y) => x >= cx - 5 && x < cx + 5 && y >= hy + 11 && y < hy + 20 && !(y === hy + 19 && (x === cx - 5 || x === cx + 4));
     c.fillMask(torso, m.cls === 'cleric' || m.cls === 'mage' ? cl.main : cl.main);
-    if (m.cls === 'mage' || m.cls === 'cleric') { // robe skirt wider
+    if (m.cls === 'bard' || m.cls === 'alchemist' || m.cls === 'samurai') { c.rectS(cx - 5, hy + 19, 10, 3, cl.main); c.rect(cx - 5, hy + 21, 10, 1, m.cls === 'alchemist' ? cl.under : cl.trim); }
+    if (m.cls === 'gunner') { c.rectS(cx - 6, hy + 19, 5, 5, cl.main); c.rectS(cx + 1, hy + 19, 5, 5, cl.main); c.rect(cx - 6, hy + 23, 5, 1, cl.trim); c.rect(cx + 1, hy + 23, 5, 1, cl.trim); }
+    if (m.cls === 'mage' || m.cls === 'cleric' || m.cls === 'summoner' || m.cls === 'necro') { // robe skirt wider
       c.fillMask((x, y) => x >= cx - 6 + (y - hy - 19 > 3 ? 1 : 0) && x < cx + 6 - (y - hy - 19 > 3 ? 1 : 0) && y >= hy + 19 && y < hy + 25, cl.main);
       c.rect(cx - 5, hy + 24, 10, 1, cl.trim);
       c.pts([[cx - 3, hy + 25], [cx - 2, hy + 25], [cx + 2, hy + 25], [cx + 1, hy + 25]], bootC);
@@ -255,19 +292,41 @@
     if (m.cls === 'warrior') { // chest plate highlight + pauldrons
       c.rect(cx - 2, hy + 12, 4, 4, light(cl.main, 0.25)); c.pts([[cx - 1, hy + 13], [cx, hy + 13]], cl.trim);
       c.rectS(cx - 7, hy + 11, 3, 3, METAL); c.rectS(cx + 4, hy + 11, 3, 3, METAL);
+    } else if (m.cls === 'knight') {
+      c.rectS(cx - 8, hy + 10, 4, 4, METAL); c.rectS(cx + 4, hy + 10, 4, 4, METAL); c.rect(cx - 3, hy + 10, 6, 1, light(METAL));
+      c.rect(cx - 1, hy + 12, 2, 5, cl.trim); c.rect(cx - 2, hy + 13, 4, 1, cl.trim); c.rectS(cx - 3, hy + 19, 6, 5, cl.trim); c.rect(cx - 1, hy + 20, 2, 3, GOLD);
+    } else if (m.cls === 'monk') {
+      c.pts([[cx - 1, hy + 11], [cx, hy + 11], [cx - 1, hy + 12], [cx, hy + 12], [cx - 1, hy + 13], [cx, hy + 13]], skin); c.rect(cx - 5, hy + 15, 10, 2, cl.trim); c.pts([[cx + 2, hy + 17], [cx + 3, hy + 18], [cx + 2, hy + 19], [cx + 4, hy + 19]], cl.trim);
+    } else if (m.cls === 'alchemist') {
+      for (let i = 0; i < 7; i++) c.set(cx - 5 + i, hy + 11 + i, shade(cl.under, 0.1));
+      c.set(cx - 4, hy + 12, hex('#e0453a')); c.set(cx - 2, hy + 14, hex('#7dff9a')); c.set(cx, hy + 16, hex('#7fe3ff')); c.rect(cx - 2, hy + 18, 4, 3, shade(cl.trim, 0.1)); c.rect(cx - 5, hy + 11, 10, 1, WHITE);
+    } else if (m.cls === 'bard') {
+      c.rect(cx - 3, hy + 11, 6, 1, WHITE); c.pts([[cx, hy + 13], [cx - 1, hy + 14], [cx + 1, hy + 14], [cx, hy + 15]], cl.trim); c.pts([[cx - 4, hy + 12], [cx + 3, hy + 12]], cl.trim);
+    } else if (m.cls === 'summoner') {
+      c.rect(cx - 1, hy + 11, 2, 8, cl.trim); c.pts([[cx - 2, hy + 14], [cx + 1, hy + 14], [cx - 1, hy + 13], [cx - 1, hy + 15]], light(cl.main)); c.set(cx - 1, hy + 14, hex('#7fe3ff'));
+    } else if (m.cls === 'samurai') {
+      for (let x = cx - 4; x < cx + 4; x += 2) { c.set(x, hy + 13, cl.trim); c.set(x + 1, hy + 15, cl.trim); }
+      c.rectS(cx - 8, hy + 10, 4, 5, cl.main); c.rectS(cx + 4, hy + 10, 4, 5, cl.main); c.rect(cx - 8, hy + 14, 4, 1, cl.trim); c.rect(cx + 4, hy + 14, 4, 1, cl.trim);
+    } else if (m.cls === 'necro') {
+      c.rect(cx - 3, hy + 12, 6, 1, BONE); c.rect(cx - 2, hy + 14, 4, 1, BONE); c.rect(cx, hy + 11, 1, 5, BONE); c.rect(cx - 1, hy + 17, 2, 1, BONE);
+    } else if (m.cls === 'gunner') {
+      c.rect(cx - 3, hy + 11, 6, 1, hex('#b8412f'));
+      for (let i = 0; i < 7; i++) c.set(cx - 5 + i, hy + 12 + i, shade(cl.under, 0.1));
+      c.set(cx - 3, hy + 14, GOLD); c.set(cx - 1, hy + 16, GOLD); c.set(cx + 1, hy + 18, GOLD);
     } else if (m.cls === 'archer') { c.rect(cx - 5, hy + 11, 10, 2, cl.trim); c.pts([[cx - 1, hy + 13], [cx - 2, hy + 14], [cx - 3, hy + 15], [cx - 4, hy + 16]], cl.trim); }
     else if (m.cls === 'mage') { c.rect(cx - 1, hy + 11, 2, 8, cl.trim); c.pts([[cx - 4, hy + 14], [cx + 3, hy + 14]], light(cl.main)); }
     else if (m.cls === 'cleric') { c.rect(cx - 1, hy + 12, 2, 5, cl.trim); c.rect(cx - 2, hy + 13, 4, 1, cl.trim); }
     else if (m.cls === 'rogue') { c.pts([[cx - 4, hy + 12], [cx - 3, hy + 13], [cx + 3, hy + 12], [cx + 2, hy + 13]], cl.trim); c.rect(cx - 5, hy + 18, 10, 1, hex('#222')); }
     // arms
-    const sleeve = m.cls === 'warrior' ? METAL : cl.main;
+    const sleeve = m.cls === 'warrior' || m.cls === 'knight' ? METAL : m.cls === 'monk' ? skin : cl.main;
     const armY = hy + 12 + (o.armL ?? 0), armY2 = hy + 12 + (o.armR ?? 0);
     c.rectS(cx - 7, armY, 2, 6, sleeve, { noSideShade: false }); c.rectS(cx + 5, armY2, 2, 6, sleeve);
     c.rect(cx - 7, armY + 5, 2, 1, skin); c.rect(cx + 5, armY2 + 5, 2, 1, skin);
+    if (m.cls === 'monk') { c.rect(cx - 7, armY + 3, 2, 2, cl.trim); c.rect(cx + 5, armY2 + 3, 2, 2, cl.trim); }
     // head
     drawHead(c, cx - 6, hy, 12, 11, m, o.expr ?? 'calm', false);
     // weapons (own layer so attacks can move it)
-    const wc = new Canvas(32, 32);
+    const wc = new Canvas(32, 32), oc = new Canvas(32, 32);
     const wy = hy + 8;
     if (m.cls === 'warrior' && m.weapon === 'axe') {
       wc.rect(cx + 7, wy - 5, 1, 14, WOOD); wc.fillMask((x, y) => x >= cx + 8 && x <= cx + 10 && y >= wy - 6 && y <= wy - 1 && !(x === cx + 10 && (y === wy - 6 || y === wy - 1)), METAL); wc.rect(cx + 8, wy - 6, 1, 6, light(METAL, 0.5));
@@ -288,12 +347,55 @@
       wc.rect(cx + 7, hy + 5, 1, 20, WOOD); wc.rect(cx + 6, hy + 2, 3, 1, GOLD); wc.rect(cx + 7, hy + 1, 1, 4, GOLD); wc.rect(cx + 6, hy + 3, 3, 1, GOLD);
     } else if (m.cls === 'rogue') {
       wc.rect(cx + 6, wy + 2, 1, 6, METAL); wc.rect(cx + 5, wy + 8, 3, 1, WOOD); wc.rect(cx - 8, wy + 2, 1, 5, METAL); wc.rect(cx - 9, wy + 7, 3, 1, WOOD);
-    }
+    } else drawNewWeapons(wc, oc, m, cl, cx, hy, wy);
     const wdx = o.wdx ?? 0, wdy = o.wdy ?? 0;
-    for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { const v = wc.get(x, y); if (v !== -1) c.set(x + wdx, y + wdy, v); }
+    if (!o.nw) for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { const v = wc.get(x, y); if (v !== -1) c.set(x + wdx, y + wdy, v); }
+    const odx = o.odx ?? 0, ody = o.ody ?? 0;
+    for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { const v = oc.get(x, y); if (v !== -1) c.set(x + odx, y + ody, v); }
     if (o.tint) for (let i = 0; i < c.px.length; i++) if (c.px[i] !== -1) c.px[i] = mix(c.px[i], o.tint, 0.38);
     if (o.flash) for (let i = 0; i < c.px.length; i++) if (c.px[i] !== -1) c.px[i] = mix(c.px[i], 0xffffff, 0.7);
     c.outline();
+  }
+
+  // weapons + off-hand for the 8 added classes (wc = main hand layer, oc = off-hand layer)
+  function drawNewWeapons(wc, oc, m, cl, cx, hy, wy) {
+    const w = m.weapon;
+    if (m.cls === 'knight') {
+      if (w === 'mace') { wc.rect(cx + 7, hy + 8, 1, 15, WOOD); wc.fillMask(blob(cx + 7.5, hy + 6, 2.8, 2.8, 2), METAL); wc.pts([[cx + 7, hy + 2], [cx + 4, hy + 6], [cx + 11, hy + 6]], WHITE); }
+      else { wc.rect(cx + 6, wy - 5, 2, 12, METAL); wc.rect(cx + 6, wy - 5, 1, 12, light(METAL, 0.5)); wc.pts([[cx + 6, wy - 6], [cx + 7, wy - 6]], WHITE); wc.rect(cx + 4, wy + 7, 6, 1, GOLD); wc.rect(cx + 6, wy + 8, 2, 3, WOOD); wc.set(cx + 6, wy + 11, GOLD); }
+      const kite = (hw, top, bot) => (x, y) => { const dx = x + 0.5 - (cx - 9.5), dy = y - (hy + 15); return Math.abs(dx) <= hw && dy >= top && dy <= bot - Math.abs(dx) * 0.9; };
+      oc.fillMask(kite(4, -4.5, 7.5), cl.trim); oc.fillMask(kite(3, -3.5, 6), light(cl.main, 0.1), { flat: true });
+      oc.rect(cx - 10, hy + 12, 2, 8, GOLD); oc.rect(cx - 12, hy + 14, 6, 2, GOLD);
+    } else if (m.cls === 'monk') {
+      wc.rectS(cx + 6, hy + 15, 3, 3, cl.trim); wc.set(cx + 8, hy + 16, light(cl.trim, 0.45)); oc.rectS(cx - 9, hy + 15, 3, 3, cl.trim); oc.set(cx - 9, hy + 16, light(cl.trim, 0.45));
+      if (w === 'claw') for (let i = 0; i < 3; i++) { wc.rect(cx + 9, hy + 14 + i * 2, 4, 1, METAL); wc.set(cx + 12, hy + 14 + i * 2, WHITE); oc.rect(cx - 13, hy + 14 + i * 2, 4, 1, METAL); oc.set(cx - 13, hy + 14 + i * 2, WHITE); }
+    } else if (m.cls === 'alchemist') {
+      if (w === 'bomb') { wc.fillMask(blob(cx + 8.5, hy + 16, 3, 3, 2), hex('#2c2c3a')); wc.set(cx + 7, hy + 15, hex('#6a6a84')); wc.pts([[cx + 9, hy + 12], [cx + 10, hy + 11]], hex('#c9a46a')); wc.set(cx + 11, hy + 10, GOLD); }
+      else { wc.rect(cx + 8, hy + 12, 2, 3, hex('#cfe6f0')); wc.rect(cx + 8, hy + 11, 2, 1, WOOD); wc.fillMask(blob(cx + 9, hy + 17, 3.4, 3.2, 2), hex('#cfe6f0'), { flat: true }); wc.fillMask((x, y) => blob(cx + 9, hy + 17.6, 2.6, 2.4, 2)(x, y) && y >= hy + 16, cl.trim, { flat: true }); wc.set(cx + 7, hy + 16, WHITE); }
+    } else if (m.cls === 'bard') {
+      if (w === 'flute') { wc.rect(cx + 1, hy + 11, 11, 1, hex('#d9d2b8')); wc.rect(cx + 1, hy + 12, 11, 1, shade(hex('#d9d2b8'), 0.3)); wc.pts([[cx + 4, hy + 11], [cx + 6, hy + 11], [cx + 8, hy + 11]], hex('#5a4a3a')); }
+      else {
+        wc.fillMask(blob(cx + 8.5, hy + 19, 3.8, 3.4, 2), hex('#b8793d')); wc.rect(cx + 8, hy + 18, 2, 2, hex('#2a1a10')); wc.pts([[cx + 6, hy + 21], [cx + 11, hy + 21]], hex('#6a4220'));
+        for (let i = 0; i < 9; i++) { wc.set(cx + 10 + Math.floor(i * 0.45), hy + 16 - i, hex('#6a4220')); wc.set(cx + 11 + Math.floor(i * 0.45), hy + 16 - i, hex('#e8d9b0')); }
+        wc.rect(cx + 13, hy + 6, 2, 2, hex('#4a2c12'));
+      }
+    } else if (m.cls === 'summoner') {
+      if (w === 'tome') { wc.rectS(cx + 6, hy + 13, 6, 6, cl.trim); wc.rect(cx + 7, hy + 14, 4, 4, hex('#f0e6c8')); wc.rect(cx + 9, hy + 14, 1, 4, hex('#c9bf9f')); wc.pts([[cx + 8, hy + 15], [cx + 10, hy + 16]], hex('#7fe3ff')); }
+      else { wc.rect(cx + 7, hy + 4, 1, 21, WOOD); wc.fillMask((x, y) => { const d = Math.hypot(x + 0.5 - (cx + 7.5), y + 0.5 - (hy + 2.2)); return d <= 3.4 && d >= 1.9; }, GOLD, { flat: true }); wc.rect(cx + 7, hy + 1, 1, 2, hex('#7fe3ff')); }
+    } else if (m.cls === 'samurai') {
+      if (w === 'naginata') { wc.rect(cx + 7, hy, 1, 26, WOOD); wc.rect(cx + 7, hy - 3, 2, 6, hex('#e9eef8')); wc.pts([[cx + 9, hy - 1], [cx + 9, hy]], hex('#8e98b0')); wc.rect(cx + 6, hy + 3, 3, 1, GOLD); }
+      else { wc.rect(cx + 7, wy - 7, 1, 15, hex('#eef2fb')); wc.rect(cx + 8, wy - 6, 1, 14, hex('#8e98b0')); wc.pts([[cx + 8, wy - 8]], WHITE); wc.rect(cx + 5, wy + 8, 5, 1, GOLD); wc.rect(cx + 7, wy + 9, 2, 4, hex('#2a2030')); wc.pts([[cx + 7, wy + 10], [cx + 8, wy + 12]], cl.trim); }
+      oc.rect(cx - 10, hy + 16, 2, 9, hex('#2a2030')); oc.rect(cx - 10, hy + 16, 1, 9, hex('#4a3e5a')); oc.rect(cx - 10, hy + 15, 2, 1, GOLD); oc.rect(cx - 10, hy + 24, 2, 1, GOLD);
+    } else if (m.cls === 'necro') {
+      if (w === 'scythe') { wc.rect(cx + 7, hy + 3, 1, 22, hex('#3a2a22')); wc.rect(cx, hy + 2, 8, 1, hex('#cfd6e6')); wc.rect(cx - 1, hy + 3, 5, 1, hex('#8e98b0')); wc.pts([[cx - 2, hy + 4], [cx - 2, hy + 5], [cx - 3, hy + 5]], hex('#cfd6e6')); }
+      else { wc.rect(cx + 7, hy + 5, 1, 20, hex('#3a2a22')); wc.rect(cx + 6, hy + 1, 3, 3, BONE); wc.pts([[cx + 6, hy + 2], [cx + 8, hy + 2]], hex('#1a1020')); wc.rect(cx + 6, hy + 4, 3, 1, shade(BONE, 0.3)); wc.pts([[cx + 7, hy], [cx + 6, hy - 1]], hex('#7dff9a')); }
+    } else if (m.cls === 'gunner') {
+      if (w === 'rifle') { wc.rect(cx + 4, hy + 15, 3, 3, WOOD); wc.rect(cx + 6, hy + 14, 9, 2, STEEL); wc.rect(cx + 6, hy + 14, 9, 1, light(STEEL, 0.4)); wc.set(cx + 8, hy + 16, WOOD); }
+      else {
+        wc.rect(cx + 6, hy + 16, 2, 3, WOOD); wc.rect(cx + 6, hy + 14, 4, 3, STEEL); wc.rect(cx + 6, hy + 14, 4, 1, light(STEEL, 0.4)); wc.rect(cx + 10, hy + 14, 4, 1, hex('#aeb6c8')); wc.rect(cx + 10, hy + 15, 3, 1, STEEL);
+        oc.rect(cx - 9, hy + 16, 2, 3, WOOD); oc.rect(cx - 12, hy + 14, 4, 3, STEEL); oc.rect(cx - 12, hy + 14, 4, 1, light(STEEL, 0.4)); oc.rect(cx - 16, hy + 14, 4, 1, hex('#aeb6c8')); oc.rect(cx - 15, hy + 15, 3, 1, STEEL);
+      }
+    }
   }
 
   function drawPortrait(m, expr) {
@@ -306,6 +408,14 @@
     else if (m.cls === 'mage') { c.rect(9, 20, 6, 1, cl.trim); c.rect(11, 21, 2, 3, cl.trim); }
     else if (m.cls === 'cleric') { c.rect(9, 20, 6, 1, cl.trim); c.rect(11, 21, 2, 3, cl.trim); c.rect(10, 22, 4, 1, cl.trim); }
     else if (m.cls === 'rogue') { c.rect(8, 20, 8, 2, hex('#b8412f')); c.rect(9, 22, 2, 2, hex('#b8412f')); }
+    else if (m.cls === 'knight') { c.rect(2, 21, 5, 3, METAL); c.rect(17, 21, 5, 3, METAL); c.rect(8, 20, 8, 1, light(METAL)); c.rect(11, 21, 2, 3, cl.trim); }
+    else if (m.cls === 'monk') { c.fillMask((x, y) => y >= 21 && x >= 6 && x < 18 && blob(12, 27, 7, 6, 2)(x, y), SKIN[m.skin]); c.rect(8, 23, 8, 1, cl.trim); }
+    else if (m.cls === 'alchemist') { c.rect(8, 20, 8, 1, WHITE); c.pts([[6, 21], [7, 22], [8, 23], [9, 23]], shade(cl.under, 0.1)); c.set(8, 22, hex('#7dff9a')); }
+    else if (m.cls === 'bard') { c.rect(8, 20, 8, 1, WHITE); c.pts([[12, 22], [11, 23], [13, 23]], cl.trim); }
+    else if (m.cls === 'summoner') { c.rect(9, 20, 6, 1, cl.trim); c.rect(11, 21, 2, 2, hex('#7fe3ff')); }
+    else if (m.cls === 'samurai') { c.rect(2, 21, 5, 3, cl.main); c.rect(17, 21, 5, 3, cl.main); c.rect(2, 23, 5, 1, cl.trim); c.rect(17, 23, 5, 1, cl.trim); c.pts([[10, 22], [12, 22], [14, 22]], cl.trim); }
+    else if (m.cls === 'necro') { c.rect(9, 20, 6, 1, shade(cl.main)); c.rect(11, 21, 2, 2, BONE); }
+    else if (m.cls === 'gunner') { c.rect(8, 20, 8, 2, hex('#b8412f')); for (let i = 0; i < 4; i++) c.set(4 + i, 21 + i, cl.trim); }
     drawHead(c, 5, m.headgear === 'wizard' ? 8 : 7, 14, m.headgear === 'wizard' ? 13 : 14, m, expr, true);
     c.outline();
     return c;
@@ -346,11 +456,31 @@
     else if (name === 'coins') { for (let i = 0; i < 3; i++) { const y = 10 - ((t * 3 + i * 4) % 10); P(5 + i * 10, y, Y); P(6 + i * 10, y, Y); P(5 + i * 10, y + 1, hex('#b78a1f')); P(6 + i * 10, y + 1, hex('#b78a1f')); } }
     else if (name === 'dust') { for (let i = 0; i < 3; i++) P(8 + i * 8 + (t % 2) * 2 - (i % 2), 30 - (i + t) % 2, hex('#b9aec9')); }
     else if (name === 'rain') { for (let i = 0; i < 5; i++) P(3 + i * 6, ((t * 5 + i * 4) % 14) + 1, BL); }
+    else if (name === 'barrier') { const R = [12, 13, 14][t % 3]; for (let a = 0; a < 28; a += 2) { const an = a * Math.PI / 14 + t * 0.3; P(Math.round(16 + Math.cos(an) * R * 0.95), Math.round(16 + Math.sin(an) * R), a % 4 === 0 ? W : BL); } plus(5, 8 + t * 2, W); plus(27, 22 - t * 2, BL); }
+    else if (name === 'note') { const cols = [W, Y, hex('#ff8fb0')]; for (let i = 0; i < 3; i++) { const x = 22 + i * 3 + ((t + i) % 2), y = 26 - ((t * 5 + i * 8) % 22); c.rect(x, y, 2, 2, cols[i]); c.rect(x + 1, y - 3, 1, 3, cols[i]); if (i === 1) P(x + 2, y - 3, cols[i]); } }
+    else if (name === 'wave') { for (const r of [3 + t * 2, 6 + t * 2]) for (let an = -0.9; an <= 0.9; an += 0.3) P(Math.round(24 + Math.cos(an) * r), Math.round(16 + Math.sin(an) * r), r < 6 ? W : hex('#9fd8ff')); }
+    else if (name === 'circle') { const c1 = k ? hex('#7dff9a') : hex('#c07dff'), c2 = k ? hex('#2a7a4a') : CY; for (let a = 0; a < 40; a++) { const an = a * Math.PI / 20; if ((a + t) % 3) P(Math.round(16 + Math.cos(an) * 13), Math.round(28 + Math.sin(an) * 3), a % 2 ? c1 : c2); if (a % 2 === t % 2) P(Math.round(16 + Math.cos(an) * 8), Math.round(28 + Math.sin(an) * 2), c1); } for (let i = 0; i < 4; i++) P(8 + i * 5, 26 - ((t * 4 + i * 6) % 20), c1); }
+    else if (name === 'beast') { const col = hex('#6fb0e0'), sh = hex('#3a6a9a'), put = (x, y, v) => { if (t === 0 && (x + y) % 2) return; P(x, y, v); }, hd = t === 2 ? -2 : 0;
+      for (let y = 21; y < 25; y++) for (let x = 21; x < 29; x++) put(x, y, y === 24 ? sh : col);
+      for (let y = 19; y < 24; y++) for (let x = 27; x < 31; x++) put(x, y, col);
+      for (let y = 17; y < 20; y++) for (let x = 28; x < 32; x++) put(x, y + hd, col);
+      put(31, 19 + hd, sh); put(28, 16 + hd, col); put(30, 16 + hd, col); put(30, 18 + hd, hex('#ff4a4a'));
+      const lg = t % 2; c.rect(22, 25, 2, 3 - lg, sh); c.rect(26, 25, 2, 2 + lg, sh); put(20, 20, col); put(19, 19, col); put(19, 18, col); put(18, 17, col); }
+    else if (name === 'skull') { for (let i = 0; i < 3; i++) { const x = [4, 25, 14][i], y = Math.max(0, 22 - ((t * 4 + i * 5) % 20)); c.rect(x, y, 3, 3, BONE); P(x, y + 1, hex('#1a1020')); P(x + 2, y + 1, hex('#1a1020')); P(x, y + 3, BONE); P(x + 2, y + 3, BONE); P(x + 1, y - 1, hex('#7dff9a')); } }
+    else if (name === 'darkorb') { const ox = 23, oy = 2 + (k || 0), r = [1, 2, 3, 3][t % 4]; for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) { const d = x * x + y * y; if (d <= r * r) P(ox + x, oy + y, d <= (r - 1) * (r - 1) ? hex('#2a1040') : hex('#b05fe0')); } if (t >= 2) { P(ox - r - 2, oy, hex('#b05fe0')); P(ox + r + 2, oy, hex('#b05fe0')); P(ox, oy - r - 2, hex('#7dff9a')); P(ox, oy + r + 2, hex('#7dff9a')); } }
+    else if (name === 'flask') { const pos = [[24, 12], [27, 5], [29, 9], [28, 20]][t % 4]; c.rect(pos[0], pos[1], 2, 3, hex('#cfe6f0')); P(pos[0], pos[1] + 2, GR); P(pos[1] ? pos[0] + 1 : 0, pos[1] + 2, GR); P(pos[0], pos[1] - 1, WOOD); for (let i = 1; i < 3; i++) P(pos[0] - i * 2, pos[1] + 2 + i, 0xb8c0d8); }
+    else if (name === 'bubbles') { for (let i = 0; i < 4; i++) { const x = [22, 25, 27, 24][i], y = 14 - ((t * 3 + i * 4) % 12); P(x, y, i % 2 ? GR : CY); P(x + 1, y - 1, W); } }
+    else if (name === 'splash') { const r = t * 2 + 2; for (let a = 0; a < 16; a++) { const an = a * Math.PI / 8; P(Math.round(27 + Math.cos(an) * r), Math.round(24 + Math.sin(an) * r * 0.8), a % 2 ? hex('#ff9a3a') : GR); } plus(27, 24, W); }
+    else if (name === 'muzzle') { const L = t >= 2, x = L ? 2 : 29, y = 18 + (k || 0), d = L ? -1 : 1; if (t % 2 === 0) { P(x, y, W); P(x + d, y, Y); P(x + d * 2, y, Y); P(x, y - 1, Y); P(x, y + 1, Y); P(x + d, y - 2, hex('#ff9a3a')); P(x + d, y + 2, hex('#ff9a3a')); P(x + d * 3, y, hex('#ff9a3a')); } else { P(x, y - 2, 0xb8c0d8); P(x + d, y - 3, 0xb8c0d8); P(x + d * 2, y - 4, 0x8a8fa8); } }
+    else if (name === 'punch') { plus(29, 19, Y); P(29, 19, W); if (t >= 1) { P(26, 16, W); P(31, 16, W); P(26, 22, W); P(31, 22, W); P(30, 13, Y); P(30, 25, Y); } }
+    else if (name === 'aura') { for (let i = 0; i < 10; i++) { const x = 7 + ((i * 5) % 19), y = 29 - ((t * 5 + i * 3) % 26); P(x, y, i % 2 ? Y : hex('#ff9a3a')); P(x, y + 1, Y); } }
+    else if (name === 'iai') { for (let s2 = 0; s2 < 29; s2++) { if (t === 2 && s2 % 3 === 0) continue; const x = 2 + s2, y = Math.round(24 - s2 * 0.64); P(x, y, W); P(x, y + 1, t === 1 ? hex('#9fd8ff') : hex('#6a7aa8')); } }
   }
 
 
   // ---------- random merc ----------
   function rng(seed) { let s = (seed >>> 0) || 1; s = Math.imul(s ^ (s >>> 16), 0x45d9f3b); s = Math.imul(s ^ (s >>> 16), 0x45d9f3b); s = (s ^ (s >>> 16)) >>> 0 || 1; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const WEAPONS = { warrior: ['sword', 'axe', 'spear'], cleric: ['staff', 'mace'], knight: ['sword', 'sword', 'mace'], monk: ['fist', 'fist', 'claw'], alchemist: ['flask', 'flask', 'bomb'], bard: ['lute', 'lute', 'flute'], summoner: ['staff', 'staff', 'tome'], samurai: ['katana', 'katana', 'naginata'], necro: ['staff', 'staff', 'scythe'], gunner: ['pistol', 'pistol', 'rifle'] };
   function randomMerc(seed, cls, over) {
     over = over || {};
     const r = rng(seed), pick = (a) => a[Math.floor(r() * a.length)];
@@ -369,6 +499,14 @@
     if (m.headgear === 'helm') m.hairStyle = m.hairStyle === 'bald' ? 'bald' : 'short';
     if (m.headgear === 'wizard' && m.hairStyle === 'bun') m.hairStyle = 'long';
     m.weapon = cls === 'warrior' ? pick(['sword', 'sword', 'axe', 'spear']) : cls === 'cleric' ? pick(['staff', 'mace']) : undefined;
+    const NEWC = ['knight', 'monk', 'alchemist', 'bard', 'summoner', 'samurai', 'necro', 'gunner'];
+    if (NEWC.includes(cls)) {
+      m.weapon = pick(WEAPONS[cls]);
+      m.headgear = { knight: pick(['helm', 'helm', null]), monk: pick(['headband', null, null]), alchemist: pick(['goggles', 'goggles', null]), bard: 'bardhat', summoner: pick(['circlet', 'hood', null]), samurai: pick(['kabuto', 'kabuto', 'headband', null]), necro: 'hood', gunner: 'gunhat' }[cls];
+      if (['bardhat', 'gunhat', 'kabuto', 'goggles', 'hood'].includes(m.headgear) && (m.hairStyle === 'mohawk' || m.hairStyle === 'spiky' || m.hairStyle === 'bun')) m.hairStyle = 'short';
+      if (m.headgear === 'helm') m.hairStyle = m.hairStyle === 'bald' ? 'bald' : 'short';
+      if (cls === 'samurai' && m.headgear !== 'kabuto') m.hairStyle = pick(['bun', 'ponytail']);
+    }
     m.cape = r() < 0.5; m.race = race; m.variant = Math.floor(r() * 4);
     const { race: _r, ...rest } = over; Object.assign(m, rest);
     if ('headgear' in over && over.headgear === null) m.headgear = null;
@@ -389,6 +527,14 @@
     atk_shoot: [{ armL: -3, armR: -3, bob: 0, expr: 'calm' }, { armL: -4, armR: -4, bob: 0, expr: 'angry' }, { armL: -4, armR: -3, bob: 0, expr: 'angry', fx: [['shot', 0]] }, { armL: -3, armR: -3, bob: 0, fx: [['shot', 1]] }],
     atk_cast: [{ armR: -4, wdy: -3, expr: 'calm' }, { armR: -5, wdy: -4, expr: 'angry', fx: [['orb', 1, -4]] }, { armR: -3, wdy: -2, wdx: 1, expr: 'angry', fx: [['bolt', 0]] }, { armR: -3, wdy: -2, expr: 'happy', fx: [['bolt', 1]] }],
     atk_combo: [{ armR: -4, wdx: 1, wdy: -4, bob: 0 }, { armR: 2, wdx: 3, wdy: 2, bob: 1, expr: 'angry', fx: [['slash', 0]] }, { armR: -1, wdx: -1, wdy: -2, bob: 0, dx: 1 }, { armR: 2, wdx: 5, wdy: 1, bob: 1, dx: 2, expr: 'angry', fx: [['slash', 2], ['dash', 0]] }],
+    atk_bash: [{ dx: -1, odx: -2, armL: -2, bob: 1 }, { dx: 2, odx: 5, ody: -2, armL: -4, bob: 1, expr: 'angry', fx: [['dash', 0]] }, { dx: 3, odx: 8, ody: -2, armL: -4, bob: 1, expr: 'angry', fx: [['punch', 0]] }, { dx: 0, odx: 1 }],
+    atk_punch: [{ armR: -3, armL: -3, wdy: -1, ody: -1, dx: -1, bob: 1, expr: 'angry' }, { armR: -1, wdx: 6, armL: -3, ody: -1, dx: 1, expr: 'angry', fx: [['punch', 0]] }, { armL: -1, odx: 8, wdx: -1, dx: 2, expr: 'angry', fx: [['punch', 1]] }, { armR: -1, wdx: 7, odx: 2, dx: 2, bob: 1, expr: 'angry', fx: [['punch', 1], ['aura', 0]] }],
+    atk_throw: [{ armR: -4, wdy: -4, expr: 'sly' }, { armR: -6, wdy: -7, expr: 'angry', bob: -1 }, { armR: 1, wdx: 2, wdy: 2, nw: true, expr: 'angry', fx: [['flask', 0]] }, { armR: 1, nw: true, expr: 'happy', fx: [['flask', 2], ['splash', 0]] }],
+    atk_strum: [{ armR: -1, armL: -1, expr: 'happy', fx: [['note', 0]] }, { armR: 1, armL: -1, bob: 1, expr: 'happy', fx: [['note', 1], ['wave', 0]] }, { armR: -1, armL: -1, expr: 'happy', fx: [['note', 2], ['wave', 1]] }, { armR: 1, armL: -1, bob: 1, expr: 'happy', fx: [['note', 3], ['wave', 2], ['spark', 1]] }],
+    atk_summon: [{ armR: -4, wdy: -3, expr: 'calm', fx: [['circle', 0]] }, { armR: -5, wdy: -4, expr: 'angry', bob: -1, fx: [['circle', 1], ['beast', 0]] }, { armR: -6, wdy: -5, expr: 'angry', fx: [['circle', 2], ['beast', 1]] }, { armR: -4, wdy: -3, expr: 'happy', fx: [['circle', 3], ['beast', 2], ['spark', 0]] }],
+    atk_iai: [{ dx: -2, bob: 2, wdx: -3, wdy: 3, expr: 'calm' }, { dx: -2, bob: 2, wdx: -3, wdy: 3, expr: 'closed', fx: [['spark', 2]] }, { dx: 4, bob: 1, armR: -1, wdx: 6, wdy: -1, expr: 'angry', fx: [['iai', 1]] }, { dx: 3, bob: 0, wdx: 2, expr: 'calm', fx: [['iai', 2]] }],
+    atk_dark: [{ armR: -4, wdy: -3, expr: 'calm', fx: [['darkorb', 0, -3]] }, { armR: -5, wdy: -4, expr: 'angry', fx: [['darkorb', 1, -4]] }, { armR: -5, wdy: -4, expr: 'angry', fx: [['darkorb', 2, -4], ['skull', 0]] }, { armR: -3, wdy: -2, wdx: 1, expr: 'happy', fx: [['skull', 1], ['darkorb', 3, -3]] }],
+    atk_gun: [{ armR: -3, wdy: -3, ody: -3, armL: -3, expr: 'sly' }, { armR: -4, wdy: -5, expr: 'angry' }, { armR: -3, wdy: -3, expr: 'angry', fx: [['muzzle', 0, -3]] }, { armR: -3, wdy: -3, fx: [['muzzle', 1, -3]] }],
     skill: [], // class specific, see SKILLS
     guard: [{ armL: -4, armR: -4, bob: 1, wdy: -2, wdx: -3, expr: 'angry' }, { armL: -5, armR: -5, bob: 1, wdy: -3, wdx: -3, expr: 'angry', fx: [['spark', 0]] }],
     dodge: [{ dx: -3, bob: 1, armL: 1, expr: 'fear', legL: 1 }, { dx: -5, bob: 2, armL: 2, armR: 1, expr: 'fear', legL: 2, fx: [['dust', 1]] }],
@@ -410,13 +556,21 @@
     alert: [{ bob: 0, expr: 'fear', fx: [['exclaim', 0]] }, { bob: -2, expr: 'fear', legL: 1, legR: 1, fx: [['exclaim', 1]] }],
   };
   // class-specific skill motions (4 frames)
-  const ATTACK_DEFAULT = { warrior: 'atk_slash', archer: 'atk_shoot', mage: 'atk_cast', cleric: 'atk_smash', rogue: 'atk_thrust' };
+  const ATTACK_DEFAULT = { warrior: 'atk_slash', archer: 'atk_shoot', mage: 'atk_cast', cleric: 'atk_smash', rogue: 'atk_thrust', knight: 'atk_slash', monk: 'atk_punch', alchemist: 'atk_throw', bard: 'atk_strum', summoner: 'atk_summon', samurai: 'atk_iai', necro: 'atk_dark', gunner: 'atk_gun' };
   const frameList = (m, n) => (n === 'skill' ? SKILLS[m.cls] : n === 'attack' ? ANIMS[ATTACK_DEFAULT[m.cls]] : ANIMS[n]);
   const SKILLS = {
     warrior: [{ armR: -5, wdx: 0, wdy: -7, bob: 1, expr: 'angry' }, { armR: -6, wdx: 1, wdy: -9, bob: -1, expr: 'angry', legL: 1, fx: [['spark', 0]] }, { armR: 3, wdx: 4, wdy: 3, bob: 1, expr: 'angry', fx: [['slash', 1]] }, { armR: 3, wdx: 4, wdy: 4, bob: 1, expr: 'angry', fx: [['slash', 2], ['dust', 0]] }],
     archer: [{ armL: -3, armR: -3, bob: 0 }, { armL: -5, armR: -5, bob: 0, fx: [['arrow1', 0]] }, { armL: -5, armR: -4, bob: 0, expr: 'angry', fx: [['arrows', 0]] }, { armL: -4, armR: -3, bob: 0, expr: 'happy', fx: [['arrows', 1]] }],
     mage: [{ armR: -4, wdy: -3, expr: 'calm', fx: [['orb', 0, -3]] }, { armR: -5, wdy: -4, expr: 'angry', fx: [['orb', 1, -4]] }, { armR: -6, wdy: -5, expr: 'angry', fx: [['orb', 2, -5], ['spark', 0]] }, { armR: -6, wdy: -5, expr: 'happy', fx: [['burst', 1], ['spark', 1]] }],
     cleric: [{ armR: -4, wdy: -3, expr: 'calm', fx: [['halo', 0]] }, { armR: -5, wdy: -4, expr: 'calm', fx: [['halo', 0], ['heal', 0]] }, { armR: -5, wdy: -4, expr: 'happy', fx: [['halo', 0], ['heal', 1], ['spark', 1]] }, { armR: -4, wdy: -3, expr: 'happy', fx: [['halo', 0], ['heal', 2], ['heart', 0]] }],
+    knight: [{ odx: 2, ody: -3, armL: -5, bob: 1, expr: 'angry' }, { odx: 4, ody: -3, armL: -6, bob: 1, expr: 'angry', fx: [['barrier', 0]] }, { odx: 4, ody: -3, armL: -6, bob: 1, expr: 'angry', fx: [['barrier', 1], ['spark', 0]] }, { odx: 3, ody: -3, armL: -6, expr: 'calm', fx: [['barrier', 2], ['spark', 1]] }],
+    monk: [{ armL: -4, armR: -4, bob: 1, expr: 'angry', fx: [['aura', 0]] }, { armL: -6, armR: -6, bob: 2, wdy: -3, ody: -3, expr: 'closed', legL: 1, legR: 1, fx: [['aura', 1]] }, { armL: -6, armR: -6, bob: 0, wdy: -3, ody: -3, expr: 'angry', fx: [['aura', 2], ['burst', 1]] }, { armR: -1, wdx: 7, dx: 2, expr: 'angry', fx: [['punch', 1], ['aura', 0], ['burst', 2]] }],
+    alchemist: [{ armR: -4, wdy: -3, expr: 'sly', fx: [['bubbles', 0]] }, { armR: -5, wdy: -4, expr: 'happy', fx: [['bubbles', 1], ['spark', 0]] }, { armR: 1, wdx: 2, wdy: 2, nw: true, expr: 'angry', fx: [['flask', 1]] }, { armR: 1, nw: true, expr: 'happy', fx: [['splash', 2], ['spark', 1]] }],
+    bard: [{ armR: -1, armL: -1, expr: 'happy', fx: [['note', 0]] }, { armR: 1, armL: -2, bob: 1, expr: 'happy', fx: [['note', 1], ['wave', 0], ['heal', 0]] }, { armR: -1, armL: -2, expr: 'happy', fx: [['note', 2], ['wave', 1], ['heal', 1], ['spark', 0]] }, { armR: 1, armL: -2, bob: 1, expr: 'happy', fx: [['note', 3], ['wave', 2], ['heal', 2], ['spark', 1]] }],
+    summoner: [{ armR: -4, wdy: -3, expr: 'calm', fx: [['circle', 0]] }, { armR: -6, wdy: -5, expr: 'angry', bob: -1, fx: [['circle', 1], ['spark', 0]] }, { armR: -6, wdy: -5, expr: 'angry', fx: [['circle', 2], ['beast', 1]] }, { armR: -3, wdy: -3, wdx: 1, dx: 1, expr: 'happy', fx: [['circle', 3], ['beast', 2], ['dash', 0]] }],
+    samurai: [{ dx: -1, bob: 1, wdx: -2, wdy: 2, expr: 'angry' }, { dx: 3, bob: 1, armR: -1, wdx: 6, wdy: -2, expr: 'angry', fx: [['iai', 1]] }, { dx: 1, bob: 0, wdx: -1, wdy: 1, expr: 'angry' }, { dx: 4, bob: 1, armR: -1, wdx: 7, wdy: 0, expr: 'angry', fx: [['iai', 1], ['dash', 0], ['spark', 1]] }],
+    necro: [{ armR: -4, wdy: -3, expr: 'calm', fx: [['circle', 0, 1]] }, { armR: -6, wdy: -5, expr: 'angry', bob: -1, fx: [['circle', 1, 1], ['skull', 0]] }, { armR: -6, wdy: -5, expr: 'angry', fx: [['circle', 2, 1], ['skull', 1], ['darkorb', 2, -5]] }, { armR: -4, wdy: -3, expr: 'happy', fx: [['circle', 3, 1], ['skull', 2], ['spark', 0]] }],
+    gunner: [{ armR: -3, armL: -3, wdy: -3, ody: -3, expr: 'sly' }, { armR: -4, armL: -4, wdy: -4, ody: -4, expr: 'angry', fx: [['muzzle', 0, -4]] }, { armR: -3, armL: -4, wdy: -3, ody: -4, expr: 'angry', fx: [['muzzle', 1, -4], ['muzzle', 2, -4]] }, { armR: -4, armL: -3, wdy: -4, ody: -3, expr: 'happy', fx: [['muzzle', 0, -4], ['muzzle', 3, -4]] }],
     rogue: [{ dx: -2, bob: 2, armR: -1, wdx: -2, expr: 'sly' }, { dx: 3, bob: 1, armR: -3, wdx: 4, wdy: -1, expr: 'angry', fx: [['dash', 0]] }, { dx: 5, bob: 1, armR: -3, wdx: 6, wdy: -1, expr: 'angry', fx: [['dash', 1], ['slash', 1]] }, { dx: 1, bob: 0, expr: 'sly', wdx: 1 }],
   };
   function renderSprite(m, anim = 'idle', frame = 0, expr = 'calm') {
@@ -461,7 +615,7 @@
 
   const OPTIONS = {
     classes: Object.keys(CLASS), races: ['human', 'elf', 'orc', 'beast', 'horned'], skins: Object.keys(SKIN), hairColors: Object.keys(HAIR),
-    hairStyles: ['short', 'long', 'spiky', 'bun', 'ponytail', 'mohawk', 'bald'], headgear: [null, 'helm', 'wizard', 'hood', 'headband', 'circlet'], expressions: EXPRESSIONS, anims: Object.keys(ANIMS),
+    hairStyles: ['short', 'long', 'spiky', 'bun', 'ponytail', 'mohawk', 'bald'], headgear: [null, 'helm', 'wizard', 'hood', 'headband', 'circlet'], expressions: EXPRESSIONS, anims: Object.keys(ANIMS), weapons: Object.fromEntries(Object.entries(WEAPONS).map(([k, v]) => [k, [...new Set(v)]])),
   };
   const create = (seed, cls, over) => randomMerc(seed, cls, over);
   const api = { Canvas, create, randomMerc, drawSprite, drawPortrait, renderSprite, spriteAtlas, portraitAtlas, quantize, buildPalette, toRGBA, blitTo, EXPRESSIONS, ANIMS, SKILLS, ATTACK_DEFAULT, animFrames, OPTIONS, SKIN, HAIR, CLASS, rng, hex };
