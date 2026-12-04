@@ -59,3 +59,15 @@ node scripts/export.js 11 warrior out/   # sprite_atlas.png, portraits.png, merc
 - 정면 시점만 있어요. 방향 전환은 좌우 반전으로 해결해야 해요.
 - 무기와 장비는 직업당 한 종류예요.
 - 실기기(iPhone) 터치와 성능은 아직 확인하지 못했어요.
+
+
+## 타일/맵 생성기 (pixmerc-world)
+
+`src/pixmerc-world.js` (`PixWorld`): 16x16 타일 7종(풀, 흙, 물, 모래, 돌길, 벽, 바닥) x 테마 5종(meadow, autumn, snow, desert, cave), 변형, 8방향 가장자리 오토타일, 건물/나무/상자/횃불 등 소품, 시드 기반 필드/던전 맵 생성(충돌 데이터 포함), BFS 검증과 자동 수리, ASCII 미리보기, PNG/JSON/타일셋 ZIP 내보내기. 데모: `world.html`.
+
+```js
+const W = require('./src/pixmerc-world.js');
+const map = W.generateValid('dungeon', 40, 30, 1234, { theme: 'cave' });
+console.log(W.asciiMap(map), W.validateMap(map).ok);
+```
+모든 코드는 직접 작성, 외부 에셋 없음 (MIT).
